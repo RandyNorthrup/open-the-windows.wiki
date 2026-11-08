@@ -20,8 +20,8 @@ path.
 
 ### SmartScreen blocks the first run
 
-v0.2.0 is not code-signed, so SmartScreen asks first: choose **More info**, then **Run anyway**.
-Releases after v0.2.0 are signed by **Randy Northrup**, but SmartScreen can still warn until the
+v0.2.0 and earlier are not code-signed, so SmartScreen asks first: choose **More info**, then **Run anyway**.
+v0.3.0 and later are signed by **Randy Northrup**, but SmartScreen can still warn until the
 publisher builds up a reputation. Verify downloads as shown on
 [Getting Started](Getting-Started#verify-the-download).
 
@@ -268,7 +268,7 @@ Defender, UAC or protected services, and never blocks Microsoft in the hosts fil
 
 ### Can I undo everything?
 
-Yes: `otw revert --all`, or **History > Undo everything…** *(new after v0.2.0)*. Changes that
+Yes: `otw revert --all`, or **History > Undo everything…** *(new in v0.3.0)*. Changes that
 cannot be undone automatically, such as removed apps, are reported as not reversible, with how to
 get them back.
 

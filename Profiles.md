@@ -157,7 +157,7 @@ in line at their next sign-in:
 
 ## Capture a PC as a profile
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 Capture scans a PC and writes a profile of the catalogue settings it already has, so you can
 reproduce that configuration elsewhere. Nothing on the scanned PC changes.

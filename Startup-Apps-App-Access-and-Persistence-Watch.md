@@ -1,7 +1,6 @@
 # Startup Apps, App Access and Persistence Watch
 
-*(new after v0.2.0)* These three features are on the `main` branch and arrive with the first
-release after v0.2.0.
+*(new in v0.3.0)* These three features need v0.3.0 or later.
 
 | Feature | What it answers | Changes anything? |
 | --- | --- | --- |

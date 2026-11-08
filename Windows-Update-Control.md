@@ -19,9 +19,9 @@ Everything here is available on the command line (`otw updates`) and on the desk
 | Hide one update | `otw updates hide --kb <id>` | **Hide** |
 | Unhide it | `otw updates unhide --kb <id>` | **Unhide** |
 | List hidden updates | `otw updates hidden` | **Refresh hidden** |
-| Hold feature updates at a release *(new after v0.2.0)* | `otw updates target --version <version>` | **Hold…** |
-| Clear the hold *(new after v0.2.0)* | `otw updates target --clear` | **Clear hold** |
-| Repair a stuck update client *(new after v0.2.0)* | `otw updates repair` | **Repair…** |
+| Hold feature updates at a release *(new in v0.3.0)* | `otw updates target --version <version>` | **Hold…** |
+| Clear the hold *(new in v0.3.0)* | `otw updates target --clear` | **Clear hold** |
+| Repair a stuck update client *(new in v0.3.0)* | `otw updates repair` | **Repair…** |
 
 Every change needs an elevated terminal (the desktop app is always elevated). `--what-if`
 previews need no elevation.
@@ -48,7 +48,7 @@ The status shows:
 - any feature-update hold, with its own end-of-servicing countdown and warning.
 
 End-of-servicing dates come from a calendar built into the product, taken from Microsoft's
-lifecycle pages. `otw updates status --json` *(new after v0.2.0)* gives the same data for scripts.
+lifecycle pages. `otw updates status --json` *(new in v0.3.0)* gives the same data for scripts.
 
 ## Pause
 
@@ -89,7 +89,7 @@ otw updates pause --days 90 --extended
 
 ### Limit it by policy
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 Administrators can lower the extended limit with the **Limit extended Windows Update pauses**
 policy (`MaxExtendedPauseDays`, 35 to 365 days; a value outside that range is clamped). Set it to
@@ -106,7 +106,7 @@ Resume reverts **every** active pause this tool set, newest first, so stacked pa
 unwound. It then triggers a fresh update scan (`usoclient StartScan`).
 
 If updates were paused from the Settings app instead, resume ends that pause too, by moving its
-end time to now *(new after v0.2.0)*. That is also a journaled run (label `updates-resume`), so it
+end time to now *(new in v0.3.0)*. That is also a journaled run (label `updates-resume`), so it
 can be reverted.
 
 ## Managed devices
@@ -117,7 +117,7 @@ When MDM or Group Policy manages Windows Update, pause and hold change nothing:
 Windows Update is managed by MDM or Group Policy on this device; the pause was not applied.
 ```
 
-The command exits with `6` *(new after v0.2.0)*, so automation never mistakes "skipped" for
+The command exits with `6` *(new in v0.3.0)*, so automation never mistakes "skipped" for
 "done". On the desktop app, a banner says *Windows Update is managed by your organisation* and the
 pause, resume, hold and hide controls are read-only. Those controls stay disabled until you select
 **Refresh status**, so a managed device is never treated as unmanaged.
@@ -140,7 +140,7 @@ otw updates hidden
 
 ## Hold feature updates at a release
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 ```powershell
 otw updates target --list
@@ -166,7 +166,7 @@ that version keep installing; only the move to a newer feature update waits.
 
 ## Repair a stuck update client
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 ```powershell
 otw updates repair --what-if

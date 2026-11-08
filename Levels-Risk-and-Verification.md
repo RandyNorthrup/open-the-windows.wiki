@@ -66,12 +66,14 @@ More rules around risk:
 
 | Status | Meaning |
 | --- | --- |
-| **Verified** | Applied, confirmed by reading it back, and reverted to the prior value on Windows 11 Pro 25H2 (build 26200). Each Verified entry records where and when (`Verified on: 26200 Pro <date>` in `otw catalog show`). |
+| **Verified** | Applied, confirmed by reading it back, and reverted to the prior value on Windows 11 Pro 25H2 (build 26200) hardware. An app removal cannot be undone, so for those it means the app was removed for every user and deprovisioned, and the revert reported it as not reversible. Each Verified entry records where and when (`Verified on: 26200 Pro <date>` in `otw catalog show`). |
 | **Draft** | Not yet verified, or it failed verification. Never selected by a level dial or a built-in profile. |
 
-Entries stay Draft when verification failed or could not be done. For example: scheduled tasks
-whose paths moved in 25H2, values that Windows itself blocks, keys administrators cannot write,
-policies that only apply to Enterprise and Education, and app removals not yet exercised.
+Entries stay Draft when they could not be proven on the test PC: policies that only apply to
+Enterprise and Education, apps no longer in the Microsoft Store, components 25H2 no longer has,
+settings the test hardware lacks, Internet Explorer 11 (Windows Update does not offer it back
+once removed), and Defender real-time protection (it can only be tested with Tamper Protection
+turned off).
 
 How to use Draft entries on purpose:
 
@@ -85,35 +87,35 @@ How to use Draft entries on purpose:
 
 ## Catalogue counts
 
-The built-in catalogue has **458 entries**: **336 Verified** and **122 Draft**. These counts are
+The built-in catalogue has **455 entries**: **429 Verified** and **26 Draft**. These counts are
 taken from the catalogue files on the `main` branch.
 
 | Category | Entries | Verified | Draft |
 | --- | --- | --- | --- |
-| Privacy | 116 | 103 | 13 |
+| Privacy | 115 | 106 | 9 |
 | Updates | 25 | 25 | 0 |
-| Security | 155 | 125 | 30 |
-| Performance | 61 | 48 | 13 |
-| Debloat | 68 | 5 | 63 |
-| Shell | 33 | 30 | 3 |
-| **Total** | **458** | **336** | **122** |
+| Security | 155 | 151 | 4 |
+| Performance | 60 | 56 | 4 |
+| Debloat | 67 | 58 | 9 |
+| Shell | 33 | 33 | 0 |
+| **Total** | **455** | **429** | **26** |
 
 | Risk | Entries | Verified |
 | --- | --- | --- |
-| Safe | 203 | 146 |
-| Caution | 179 | 140 |
-| Advanced | 59 | 36 |
-| Breaking | 17 | 8 |
+| Safe | 200 | 191 |
+| Caution | 179 | 166 |
+| Advanced | 59 | 57 |
+| Breaking | 17 | 15 |
 
 | Level | Entries at this level | Verified at this level | Verified at or below this level |
 | --- | --- | --- | --- |
-| Basic | 149 | 109 | 109 |
-| Balanced | 202 | 157 | 266 |
-| Strict | 89 | 55 | 321 |
-| Paranoid | 18 | 9 | 330 |
+| Basic | 147 | 142 | 142 |
+| Balanced | 201 | 188 | 330 |
+| Strict | 89 | 83 | 413 |
+| Paranoid | 18 | 16 | 429 |
 
 The last column is the pool a level draws from, before applicability, conflicts and the risk
-gate. Of the Verified entries a Paranoid level can reach, 36 are Advanced and 8 are Breaking, so
+gate. Of the Verified entries a Paranoid level can reach, 57 are Advanced and 15 are Breaking, so
 they need the allow flags.
 
 87 entries apply only to some editions (for example Pro, Enterprise and Education). On other

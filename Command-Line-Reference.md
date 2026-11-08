@@ -10,8 +10,7 @@ otw --help
 otw updates pause --help
 ```
 
-Items marked *(new after v0.2.0)* are on the `main` branch and arrive with the first release after
-v0.2.0. See [Home](Home#version-note).
+Items marked *(new in v0.3.0)* need v0.3.0 or later. See [Home](Home#version-note).
 
 ## Contents
 
@@ -37,7 +36,7 @@ Exit codes are a contract: values never change once released. `otw --help` lists
 | `3` | Unsupported OS | Not a supported Windows 11 client build (see `otw doctor`) |
 | `4` | Invalid input | A bad argument, profile, catalogue or baseline, including a mistyped command line |
 | `5` | Elevation required | The command needs an elevated (administrator) terminal |
-| `6` | Managed | Nothing was changed because MDM or Group Policy manages the setting *(new after v0.2.0)* |
+| `6` | Managed | Nothing was changed because MDM or Group Policy manages the setting *(new in v0.3.0)* |
 | `3010` | Reboot required | Changes were applied; a reboot completes them (the same value Windows Installer uses) |
 
 Two rules apply to every command:
@@ -90,7 +89,7 @@ otw doctor
 ```
 
 ```text
-Open the Windows 0.2.0
+Open the Windows 0.3.0
 
 OS:        Windows 11 Pro 25H2 (build 26200.9711, x64)
 Edition:   Professional / Client
@@ -181,7 +180,7 @@ otw catalog validate
 ```
 
 ```text
-Catalogue valid: 458 entries, 0 warning(s).
+Catalogue valid: 455 entries, 0 warning(s).
 ```
 
 | Exit (all `catalog` subcommands) | When |
@@ -301,7 +300,7 @@ Signature valid (alg ES256, keyId 7c604ebd94a35b2642335fa1e444a315c08791cf61db71
 
 ### otw profile capture
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 ```text
 otw profile capture --out <file> [--id <id>] [--name <name>] [--include-draft]
@@ -502,10 +501,10 @@ otw revert --all [--what-if] [--force] [--restart-explorer]
 | Argument or option | Description |
 | --- | --- |
 | `<run>` | A run id (GUID) from `otw history`, or `last` for the most recent *apply* run whose journal verifies (never a revert run) |
-| `--entry` | Revert only this entry of the run. Repeat it for more entries. *(new after v0.2.0)* |
-| `--all` | Undo everything: revert every run this product made that is not already reverted, newest first. Not combined with `<run>` or `--entry`. *(new after v0.2.0)* |
+| `--entry` | Revert only this entry of the run. Repeat it for more entries. *(new in v0.3.0)* |
+| `--all` | Undo everything: revert every run this product made that is not already reverted, newest first. Not combined with `<run>` or `--entry`. *(new in v0.3.0)* |
 | `--what-if` | Plan only; change nothing |
-| `--force` | Revert even if the run was already reverted or a later run changed the same settings (overwriting them) *(new after v0.2.0)* |
+| `--force` | Revert even if the run was already reverted or a later run changed the same settings (overwriting them) *(new in v0.3.0)* |
 | `--restart-explorer` | Restart Explorer for entries that need it |
 | `--json` | Emit the result as JSON (single run only) |
 
@@ -680,7 +679,7 @@ also prints a warning on stderr.
 | `3` | Unsupported OS |
 | `4` | Days out of range, including a re-pause that would exceed the limit |
 | `5` | Not elevated |
-| `6` | Windows Update is managed by MDM or Group Policy; nothing changed *(new after v0.2.0)* |
+| `6` | Windows Update is managed by MDM or Group Policy; nothing changed *(new in v0.3.0)* |
 
 ### otw updates resume
 
@@ -689,7 +688,7 @@ otw updates resume [--what-if]
 ```
 
 Clears every pause this tool set and triggers an update scan. It also ends a pause set in the
-Settings app *(new after v0.2.0)*.
+Settings app *(new in v0.3.0)*.
 
 ```powershell
 otw updates resume
@@ -709,7 +708,7 @@ otw updates status [--json]
 ```
 
 Shows the running version, end-of-servicing date, pause state and any feature-update hold.
-`--json` is *new after v0.2.0*.
+`--json` is *new in v0.3.0*.
 
 ```powershell
 otw updates status
@@ -744,8 +743,8 @@ otw updates unhide --kb <id> [--what-if] [--json]
 | Option | Description |
 | --- | --- |
 | `--kb` | **Required.** Knowledge-base id, written `KB5063878` or `5063878` |
-| `--what-if` | Report how many discovered updates would change; change nothing; no elevation needed *(new after v0.2.0)* |
-| `--json` | Emit the outcome as JSON *(new after v0.2.0)* |
+| `--what-if` | Report how many discovered updates would change; change nothing; no elevation needed *(new in v0.3.0)* |
+| `--json` | Emit the outcome as JSON *(new in v0.3.0)* |
 
 ```powershell
 otw updates hide --kb KB5063878 --what-if
@@ -762,7 +761,7 @@ otw updates hide --kb KB5063878
 
 ### otw updates target
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 ```text
 otw updates target --version <version> [--what-if] [--json]
@@ -801,7 +800,7 @@ otw updates target --version 25H2
 
 ### otw updates repair
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 ```text
 otw updates repair [--what-if] [--json]
@@ -842,7 +841,7 @@ otw task install --audit <baseline-id> --out <path> [--daily|--weekly|--on-logon
 | `--weekly` | Run once a week |
 | `--on-logon` | Run at every user logon |
 | `--on-build-change` | Run at system start, re-applying only after a feature update (a build or update-revision change) |
-| `--what-if` | Show the task that would be registered (path, trigger, account and command line); change nothing; no elevation needed *(new after v0.2.0)* |
+| `--what-if` | Show the task that would be registered (path, trigger, account and command line); change nothing; no elevation needed *(new in v0.3.0)* |
 
 Both tasks run as SYSTEM with highest privileges and are hidden. An existing task of the same name
 is replaced. The command refuses an `otw.exe` that a non-administrator could change, and copies a
@@ -869,7 +868,7 @@ otw task remove [--what-if]
 
 Removes the remediation task (`\OpenTheWindows\Remediate`) and every per-user logon fallback
 component an all-users apply registered. It does not remove the audit task. `--what-if`
-*(new after v0.2.0)* reports whether the task is there and how many logon fallback components
+*(new in v0.3.0)* reports whether the task is there and how many logon fallback components
 would go, changes nothing and needs no elevation.
 
 ```powershell
@@ -902,7 +901,7 @@ otw eventlog status
 Event Log source 'OTW' in log 'OpenTheWindows': registered.
 ```
 
-`status --json` is *new after v0.2.0*.
+`status --json` is *new in v0.3.0*.
 
 | Exit | When |
 | --- | --- |
@@ -928,7 +927,7 @@ Each line is `<SID>  loaded|not loaded  <profile path>`.
 
 ## otw startup
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 Lists the apps Windows starts at sign-in, and turns one on or off with the same switch Task
 Manager uses. See [Startup Apps, App Access and Persistence Watch](Startup-Apps-App-Access-and-Persistence-Watch).
@@ -963,7 +962,7 @@ otw startup disable "Docker Desktop"
 
 ## otw access
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 Shows which apps recently used the camera, microphone or location, and which are using one right
 now. Read-only.
@@ -991,7 +990,7 @@ otw access --all
 
 ## otw watch
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 Records every autostart as a baseline, then lists what changed since. Read-only apart from the
 baseline file. Both subcommands need an elevated terminal, so they see the same set.

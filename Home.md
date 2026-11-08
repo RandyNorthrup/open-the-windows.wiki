@@ -34,8 +34,8 @@ It ships as two programs that drive the same engine:
   back, and any run can be reverted later. Drift can be found and fixed on a schedule, and actions
   are written to the Windows Event Log.
 
-The built-in catalogue has **458 entries**. **336** are `Verified` (applied, re-read and reverted
-on Windows 11 Pro 25H2); the other **122** are `Draft` and are only used when you ask for them. See [Levels, Risk and Verification](Levels-Risk-and-Verification).
+The built-in catalogue has **455 entries**. **429** are `Verified` (proven on Windows 11 Pro 25H2
+hardware); the other **26** are `Draft` and are only used when you ask for them. See [Levels, Risk and Verification](Levels-Risk-and-Verification).
 
 ## What it never does
 
@@ -72,9 +72,7 @@ These are product rules, and the most important ones are enforced in code (see
 
 ## Version note
 
-The current release is **v0.2.0**. This wiki follows the `main` branch, which already contains the
-features listed under *Unreleased* in the project's CHANGELOG. Those arrive with the first release
-after v0.2.0. They include the **Startup** and **App access** pages, the persistence watch, the
-feature-update hold and Windows Update repair, single-entry revert and **Undo everything**, profile
-capture, the `MaxExtendedPauseDays` policy and exit code `6`. Pages mark them with
-*(new after v0.2.0)*.
+The current release is **v0.3.0**, the first signed release. This wiki follows the `main` branch.
+Pages mark what needs v0.3.0 or later with *(new in v0.3.0)*: the **Startup** and **App access**
+pages, the persistence watch, the feature-update hold and Windows Update repair, single-entry
+revert and **Undo everything**, profile capture, the `MaxExtendedPauseDays` policy and exit code `6`.

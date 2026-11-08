@@ -63,7 +63,7 @@ with `--if-build-changed` added for `--on-build-change`. Each run writes its JSO
 `%ProgramData%\OpenTheWindows\reports\last-remediate.json`. `remediate` applies only drifted
 entries, never prompts, and never overrides a managed setting.
 
-`--what-if` *(new after v0.2.0)* prints the task it would register, in the form
+`--what-if` *(new in v0.3.0)* prints the task it would register, in the form
 `Would install task '\OpenTheWindows\Remediate' (<trigger>, as SYSTEM): "<path to otw.exe>" <arguments>`,
 and needs no elevation.
 
@@ -108,7 +108,7 @@ Exit codes are a stable contract, designed so automation can tell drift from err
 | `3` | Unsupported OS |
 | `4` | Invalid input, including a mistyped command line. Never `1`. |
 | `5` | Not elevated |
-| `6` | Skipped because MDM or Group Policy manages the setting (Windows Update pause or hold) *(new after v0.2.0)* |
+| `6` | Skipped because MDM or Group Policy manages the setting (Windows Update pause or hold) *(new in v0.3.0)* |
 | `3010` | Applied; reboot required |
 
 A detection and remediation script pair, for example for Intune Remediations. Run both as SYSTEM:
@@ -157,7 +157,7 @@ Administrative Templates > Open the Windows**.
 | Policy | Registry value under `HKLM\SOFTWARE\Policies\OpenTheWindows` | Effect |
 | --- | --- | --- |
 | **Require signed profiles** | `RequireSignedProfiles` (DWORD, `1` = required, `0` or absent = not required) | Profile files, profiles imported on the desktop app and `--catalog-dir` files must carry a `<file>.sig` that verifies against a key in `%ProgramData%\OpenTheWindows\trusted-keys`. Built-in profiles and level names are unaffected. |
-| **Limit extended Windows Update pauses** *(new after v0.2.0)* | `MaxExtendedPauseDays` (DWORD, 35 to 365) | The longest extended pause the command line and desktop app allow. A value outside the range is clamped. Not configured means 365; 35 disallows extended pauses. |
+| **Limit extended Windows Update pauses** *(new in v0.3.0)* | `MaxExtendedPauseDays` (DWORD, 35 to 365) | The longest extended pause the command line and desktop app allow. A value outside the range is clamped. Not configured means 365; 35 disallows extended pauses. |
 
 You can also set these values directly, without the template, with any tool that writes machine
 registry policy.
@@ -190,7 +190,7 @@ Open the Windows writes to its own log:
 | 4002 | Information | An extended Windows Update pause was applied |
 | 4003 | Information | Updates were hidden |
 | 4004 | Information | Updates were unhidden |
-| 4005 | Information | A Windows Update repair ran *(new after v0.2.0)* |
+| 4005 | Information | A Windows Update repair ran *(new in v0.3.0)* |
 | 9000 | Error | An error, such as a pre-flight block, a user hive that could not be loaded, or a failed journal write |
 
 Read recent events:
@@ -227,7 +227,7 @@ GitHub Releases, never on a schedule.
 
 ## Signed releases
 
-From the release after v0.2.0 on, `otw.exe`, `OpenTheWindows.exe`, the `OpenTheWindows`
+From v0.3.0 on, `otw.exe`, `OpenTheWindows.exe`, the `OpenTheWindows`
 assemblies and the MSIs are Authenticode-signed with Azure Artifact Signing, each with an RFC 3161
 timestamp. The publisher is **Randy Northrup**
 (`CN=Randy Northrup, O=Randy Northrup, L=Ventura, S=California, C=US`). The .NET runtime and

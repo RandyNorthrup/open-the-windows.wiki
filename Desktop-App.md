@@ -15,8 +15,8 @@ version, and a navigation rail on the left lists the pages in this order:
 | [Performance](#performance) | Performance catalogue entries |
 | [Debloat](#debloat) | App and feature removal entries |
 | [Shell](#shell) | Explorer, taskbar and Start entries |
-| [Startup](#startup) | Startup apps and the persistence watch *(new after v0.2.0)* |
-| [App access](#app-access) | Recent camera, microphone and location use *(new after v0.2.0)* |
+| [Startup](#startup) | Startup apps and the persistence watch *(new in v0.3.0)* |
+| [App access](#app-access) | Recent camera, microphone and location use *(new in v0.3.0)* |
 | [Profiles](#profiles) | Apply, import, export and capture profiles |
 | [History](#history) | Past runs, revert a run or a single entry, undo everything |
 | [Settings](#settings) | Restore point, Explorer restart, enterprise mode, theme |
@@ -57,7 +57,7 @@ for how the score is worked out.
 ![The Privacy page with the level dial, filters, the entry list and the detail pane](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/privacy.png)
 
 Privacy, Security, Performance, Debloat and Shell share one page layout, described here once. The
-catalogue has 116 Privacy entries (103 Verified). Entries that do not apply to this edition of
+catalogue has 115 Privacy entries (106 Verified). Entries that do not apply to this edition of
 Windows are not listed.
 
 ### Top bar
@@ -65,7 +65,7 @@ Windows are not listed.
 | Control | What it does |
 | --- | --- |
 | *n of m selected* | How many entries on the page are ticked for applying |
-| **Scan** *(new after v0.2.0)* | Reads which of these settings this PC already has. Nothing is changed. |
+| **Scan** *(new in v0.3.0)* | Reads which of these settings this PC already has. Nothing is changed. |
 | **Review & apply…** | Opens the [review-and-apply dialog](#the-review-and-apply-dialog) for the ticked entries. Enabled once at least one entry is ticked. |
 
 ### Filters and the level dial
@@ -75,7 +75,7 @@ Windows are not listed.
 | **Level** | Pre-selects the entries a profile at that level would apply: Verified entries only, with mutually exclusive variants settled. **Off** clears the selection; higher levels include everything below them. You can still tick or untick entries afterwards, including Draft entries. |
 | Search (*Search titles, ids…*) | Filters by id, title, description, rationale or tag. Clearing it shows everything again. |
 | Risk filter | *All risks*, or only Safe, Caution, Advanced or Breaking entries |
-| **Show only not applied** *(new after v0.2.0)* | After a scan, lists only the entries this PC does not have yet |
+| **Show only not applied** *(new in v0.3.0)* | After a scan, lists only the entries this PC does not have yet |
 | Scan summary | Before a scan: *Not scanned*. After: `n in place, n not applied, n managed by your organisation (scanned <time>).` |
 
 Filtering never changes what is ticked.
@@ -112,8 +112,8 @@ read-only.
 | Status | **Version** (with edition), **End of servicing** (date and days left, with *approaching end of servicing* inside 90 days), **Pause** (paused until a date, or not paused), **Feature-update hold** (held at a release, or not held). **Refresh status** reads them. |
 | Pause updates | **7 days**, **14 days**, **35 days**, and **Resume now** (enabled while updates are paused; it also ends a pause set in the Settings app) |
 | Extended pause (beyond the supported maximum) | Choose **60**, **90**, **180** or **365** days, then **Pause (extended)…**. You are warned that no security updates arrive for the whole period. |
-| Hold feature updates at a release *(new after v0.2.0)* | Pick a Windows 11 release, then **Hold…** (asks to confirm). **Clear hold** removes a hold this app set. |
-| Repair Windows Update *(new after v0.2.0)* | **Repair…** stops the update services, renames the download cache and catalogue database aside (nothing is deleted) and starts the services again, after a confirmation |
+| Hold feature updates at a release *(new in v0.3.0)* | Pick a Windows 11 release, then **Hold…** (asks to confirm). **Clear hold** removes a hold this app set. |
+| Repair Windows Update *(new in v0.3.0)* | **Repair…** stops the update services, renames the download cache and catalogue database aside (nothing is deleted) and starts the services again, after a confirmation |
 | Hide a specific update | Type a KB id (for example `KB5063878`), then **Hide** or **Unhide**. **Refresh hidden** lists what the Windows Update Agent has hidden. |
 
 A line under the status reports the outcome of every action, including when organisation policy
@@ -121,34 +121,34 @@ blocked it. Details for each feature are on [Windows Update Control](Windows-Upd
 
 ## Security
 
-Same layout as [Privacy](#privacy). The catalogue has 155 Security entries (119 Verified).
+Same layout as [Privacy](#privacy). The catalogue has 155 Security entries (151 Verified).
 
 The Security page adds a **baseline filter**: *All baselines*, or one of the built-in baselines.
 Choosing one lists only the entries that baseline's rules refer to.
 
 ## Performance
 
-Same layout as [Privacy](#privacy). The catalogue has 61 Performance entries (48 Verified):
+Same layout as [Privacy](#privacy). The catalogue has 60 Performance entries (56 Verified):
 services, startup, power and visual-effect settings.
 
 ## Debloat
 
-Same layout as [Privacy](#privacy). The catalogue has 68 Debloat entries (5 Verified): inbox app
-removal, optional Windows features, and policies that stop apps coming back. Most are still Draft, so the level dial selects
-few of them; tick Draft entries by hand if you want them.
+Same layout as [Privacy](#privacy). The catalogue has 67 Debloat entries (58 Verified): inbox app
+removal, optional Windows features, and policies that stop apps coming back. Raising the level selects app removals
+(15 at Basic, 14 more at Balanced, 15 more at Strict), so check the list before you apply.
 
 Removing an app cannot be undone automatically. Revert reports it as *Not reversible*, and the
 entry's **What it does** text says how to get the app back (for example from the Microsoft Store).
 
 ## Shell
 
-Same layout as [Privacy](#privacy). The catalogue has 33 Shell entries (30 Verified): Explorer,
+Same layout as [Privacy](#privacy). The catalogue has 33 Shell entries (33 Verified): Explorer,
 taskbar, Start and notification preferences. Most (29 of 33) need Explorer restarted to show; the
 review-and-apply dialog offers that.
 
 ## Startup
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 ![The Startup page listing startup apps with their on/off state, and the persistence watch below](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/startup.png)
 
@@ -176,7 +176,7 @@ See [Startup Apps, App Access and Persistence Watch](Startup-Apps-App-Access-and
 
 ## App access
 
-> New after v0.2.0.
+> New in v0.3.0.
 
 ![The App access page listing which apps used the camera, microphone and location, and when](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/app-access.png)
 
@@ -205,7 +205,7 @@ creates a restore point and restarts Explorer, and its include and exclude count
 
 | Control | What it does |
 | --- | --- |
-| **Capture this PC…** *(new after v0.2.0)* | Scans this PC and saves the Verified settings it already has as a profile file, to apply them on another PC. Nothing on this PC changes. |
+| **Capture this PC…** *(new in v0.3.0)* | Scans this PC and saves the Verified settings it already has as a profile file, to apply them on another PC. Nothing on this PC changes. |
 | **Import…** | Loads a profile `.json` file, validates it and checks its signature |
 | **Export…** | Saves the selected profile to a `.json` file |
 | **Review & apply…** | Opens the [review-and-apply dialog](#the-review-and-apply-dialog) for the selected profile. Enabled for a valid profile. |
@@ -234,8 +234,8 @@ Run labels tell you where a change came from: `GUI Privacy` (a category page), `
 | --- | --- |
 | **Refresh** | Reloads the list |
 | **Revert run…** | Restores the exact values the selected run changed, after a confirmation. Entries an earlier revert already undid are skipped. |
-| **Revert entry…** *(new after v0.2.0)* | Under **Entries in this run**: undoes only the selected entry; the rest of the run stays applied |
-| **Undo everything…** *(new after v0.2.0)* | Reverts every run that is not already reverted, newest first, after a confirmation |
+| **Revert entry…** *(new in v0.3.0)* | Under **Entries in this run**: undoes only the selected entry; the rest of the run stays applied |
+| **Undo everything…** *(new in v0.3.0)* | Reverts every run that is not already reverted, newest first, after a confirmation |
 
 If a revert is refused (for example because a later run changed the same settings), the message
 gives the engine's reason. See [Safety and Reversibility](Safety-and-Reversibility#revert).

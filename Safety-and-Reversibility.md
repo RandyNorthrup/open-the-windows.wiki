@@ -68,8 +68,8 @@ run, so it shows in History and can be reverted too.
 | What to undo | Command line | Desktop app (History) |
 | --- | --- | --- |
 | A whole run | `otw revert <run-id>` or `otw revert last` | **Revert run…** |
-| One entry of a run *(new after v0.2.0)* | `otw revert <run-id> --entry <id>` (repeatable) | **Revert entry…** |
-| Everything the tool changed *(new after v0.2.0)* | `otw revert --all` | **Undo everything…** |
+| One entry of a run *(new in v0.3.0)* | `otw revert <run-id> --entry <id>` (repeatable) | **Revert entry…** |
+| Everything the tool changed *(new in v0.3.0)* | `otw revert --all` | **Undo everything…** |
 
 `last` means the newest run whose journal verifies. `--all` reverts every run that is not already
 reverted, newest first, so later changes are unwound before the earlier ones they built on.
@@ -90,13 +90,13 @@ If a check fails, nothing is changed and the reason is shown:
 | `Run <id> (<profile>, <time>) changed some of the same settings later; reverting would overwrite them. Revert that run first, or pass --force.` | Revert the later run first, or use `--force` |
 | `Run <id> did not finish; the next apply or revert recovers it automatically.` | Run any apply or revert |
 
-`--force` (command line only, *new after v0.2.0*) skips the "already reverted" and "later run"
+`--force` (command line only, *new in v0.3.0*) skips the "already reverted" and "later run"
 checks. It never skips the journal and safety checks.
 
 Revert also loads the registry hives of users who have signed out since an all-users run, so
 their settings are restored too, and it starts again a service the apply had stopped.
 
-> A revert run cannot itself be reverted *(new after v0.2.0)*: that would re-apply the original changes without their plan, gates or confirmations. Apply the profile again instead. `otw revert last` therefore always picks the newest *apply* run.
+> A revert run cannot itself be reverted *(new in v0.3.0)*: that would re-apply the original changes without their plan, gates or confirmations. Apply the profile again instead. `otw revert last` therefore always picks the newest *apply* run.
 
 ## Journal and integrity
 
@@ -214,7 +214,7 @@ What happens to a managed setting:
 | Apply (command line) | Skipped as `Managed`, unless `--break-glass` is given. Break-glass overrides are audited as Event 4001. |
 | Remediate and the scheduled task | Always skipped; remediate never uses break-glass |
 | Desktop app | Always skipped (shown as *Managed by policy*) |
-| Windows Update pause or hold | Nothing changes and the command exits with `6` *(new after v0.2.0)*; the desktop app's Updates page is read-only |
+| Windows Update pause or hold | Nothing changes and the command exits with `6` *(new in v0.3.0)*; the desktop app's Updates page is read-only |
 
 How this product writes policy values: through the Local Group Policy object, so they are
 recorded in `Registry.pol` and survive `gpupdate`, and mirrored into the live registry for

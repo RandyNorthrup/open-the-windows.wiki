@@ -17,7 +17,7 @@ machine is supported, and whether the session is elevated.
 
 ## Download
 
-Releases are on the project's GitHub **Releases** page. The current release is **v0.2.0**, which
+Releases are on the project's GitHub **Releases** page. The current release is **v0.3.0**, which
 publishes these files:
 
 | File | What it is |
@@ -42,7 +42,7 @@ gh attestation verify .\OpenTheWindows-0.2.0-win-x64.zip --repo randynorthrup/op
 Compare the hash with the matching line in `SHA256SUMS.txt`.
 
 v0.2.0 and earlier are **not** Authenticode-signed, so the first run shows a SmartScreen prompt:
-choose **More info**, then **Run anyway**. From the release after v0.2.0 on, the programs, their
+choose **More info**, then **Run anyway**. From v0.3.0 on, the programs, their
 own DLLs and the MSIs are signed with Azure Artifact Signing, and Windows shows the publisher
 **Randy Northrup**. SmartScreen can still warn about a newly signed release until the publisher
 builds up a reputation. See [Enterprise Deployment](Enterprise-Deployment#signed-releases) to check
@@ -167,7 +167,7 @@ otw revert --all
 otw task remove
 ```
 
-(`otw revert --all` is *new after v0.2.0*. With v0.2.0, revert runs one at a time with
+(`otw revert --all` is *new in v0.3.0*. With v0.2.0, revert runs one at a time with
 `otw revert <run>`.)
 
 Then uninstall from **Settings > Apps > Installed apps**, or silently:
