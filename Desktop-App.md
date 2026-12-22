@@ -3,8 +3,8 @@
 `OpenTheWindows.exe` is the desktop app. It uses the same engine as the `otw` command line, so a
 change made in one shows up in the other (for example in **History** and `otw history`).
 
-> **Which version is this?** These pages show the app as it is on the `main` branch, which is newer
-> than v0.3.0. If you run v0.3.0, see [If you use v0.3.0](#if-you-use-v030) for the old names.
+> These pages show v0.4.0. If you run v0.3.0, see [If you use v0.3.0](#if-you-use-v030) for the old
+> names.
 
 ![The Dashboard before the first check: the four steps, and a tile for every part of Windows you can change](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/dashboard-first.png)
 

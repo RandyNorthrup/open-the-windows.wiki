@@ -87,7 +87,7 @@ otw doctor
 ```
 
 ```text
-Open the Windows 0.3.0
+Open the Windows 0.4.0
 
 OS:        Windows 11 Pro 25H2 (build 26200.9711, x64)
 Edition:   Professional / Client
@@ -1014,7 +1014,7 @@ otw check-update
 ```
 
 ```text
-Running 0.3.0; GitHub latest is 0.3.0.
+Running 0.4.0; GitHub latest is 0.4.0.
 ```
 
 | Exit | When |
