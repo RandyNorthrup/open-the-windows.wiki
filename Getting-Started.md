@@ -22,11 +22,11 @@ publishes these files:
 
 | File | What it is |
 | --- | --- |
-| `OpenTheWindows-0.2.0-win-x64.msi` | Per-machine installer, x64 |
-| `OpenTheWindows-0.2.0-win-arm64.msi` | Per-machine installer, ARM64 |
-| `OpenTheWindows-0.2.0-win-x64.zip` | Portable, self-contained, x64 |
-| `OpenTheWindows-0.2.0-win-arm64.zip` | Portable, self-contained, ARM64 |
-| `OpenTheWindows-0.2.0-win-x64-fdd.zip` | Smaller framework-dependent ZIP (needs the .NET 10 Desktop Runtime) |
+| `OpenTheWindows-0.3.0-win-x64.msi` | Per-machine installer, x64 |
+| `OpenTheWindows-0.3.0-win-arm64.msi` | Per-machine installer, ARM64 |
+| `OpenTheWindows-0.3.0-win-x64.zip` | Portable, self-contained, x64 |
+| `OpenTheWindows-0.3.0-win-arm64.zip` | Portable, self-contained, ARM64 |
+| `OpenTheWindows-0.3.0-win-x64-fdd.zip` | Smaller framework-dependent ZIP (needs the .NET 10 Desktop Runtime) |
 | `sbom.cdx.json` | CycloneDX software bill of materials |
 | `SHA256SUMS.txt` | SHA-256 sums of every file above |
 
@@ -35,8 +35,8 @@ publishes these files:
 Every release carries SHA-256 sums and GitHub build-provenance attestations:
 
 ```powershell
-Get-FileHash .\OpenTheWindows-0.2.0-win-x64.zip -Algorithm SHA256
-gh attestation verify .\OpenTheWindows-0.2.0-win-x64.zip --repo randynorthrup/open-the-windows
+Get-FileHash .\OpenTheWindows-0.3.0-win-x64.zip -Algorithm SHA256
+gh attestation verify .\OpenTheWindows-0.3.0-win-x64.zip --repo randynorthrup/open-the-windows
 ```
 
 Compare the hash with the matching line in `SHA256SUMS.txt`.
@@ -53,7 +53,7 @@ a signature.
 Double-click the MSI, or install silently from an elevated prompt:
 
 ```powershell
-msiexec /i OpenTheWindows-0.2.0-win-x64.msi /qn
+msiexec /i OpenTheWindows-0.3.0-win-x64.msi /qn
 ```
 
 The MSI is per-machine and does the following:
@@ -105,18 +105,25 @@ Apply needs an elevated token. Re-run from an elevated prompt.
 ## First run: the desktop app
 
 1. Start **Open the Windows** from the Start menu and accept the UAC prompt.
-2. The **Dashboard** shows the system check: OS, edition, who it runs as, and whether this session
-   can apply changes. Select **Score this machine** to see how the PC compares with the built-in
-   security baselines. Scoring is read-only.
-3. Open a category, for example **Privacy**. Select **Scan** to badge each entry as *In place*,
-   *Not applied* or *Managed*. Scanning changes nothing.
-4. Move the **Level** dial to **Basic**. It ticks the Verified entries a Basic profile would apply.
-   Untick anything you do not want.
-5. Select **Review & apply…**. The dialog shows exactly what will change. Select **Apply** to make
-   the change, or **Cancel**.
-6. Open **History** to see the run. **Revert run…** puts back exactly what it changed.
+2. On the **Dashboard**, select **Check this PC**. It takes about a minute and only reads. You see
+   what is worth a look, and how many settings are already in place.
 
-See [Desktop App](Desktop-App) for every page and control.
+   ![The Dashboard after a check](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/dashboard.png)
+
+3. Open **Privacy**. Each setting shows whether it is **In place** or **Not applied**. Select one to
+   read what it does, why you might want it and what to watch out for.
+4. Set the **Level** to **Basic**. It ticks a gentle set. Untick anything you do not want.
+5. Select **Review & apply…**. The window shows exactly what will change. Select **Apply** to go
+   ahead, or **Cancel** to leave everything as it is.
+
+   ![The review step lists every setting that will change](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/apply-review.png)
+
+6. Open **History** to see the run. **Undo run…** puts back exactly what it changed.
+
+Prefer one ready-made set for the whole PC? Open **Profiles** and start with **Home**.
+
+Next: [What Should I Use?](What-Should-I-Use) starts from what you want to achieve, and
+[Desktop App](Desktop-App) explains every page.
 
 ## First run: the command line
 
@@ -143,9 +150,9 @@ otw revert last
 `otw doctor` prints a report like this (the user line shows your own account):
 
 ```text
-Open the Windows 0.2.0
+Open the Windows 0.3.0
 
-OS:        Windows 11 Pro 25H2 (build 26200.9711, x64)
+OS:        Windows 11 Pro 26H2 (build 26300.10248, x64)
 Edition:   Professional / Client
 User:      <computer>\<user> (not elevated)
 Status:    Supported
@@ -167,13 +174,10 @@ otw revert --all
 otw task remove
 ```
 
-(`otw revert --all` is *new in v0.3.0*. With v0.2.0, revert runs one at a time with
-`otw revert <run>`.)
-
 Then uninstall from **Settings > Apps > Installed apps**, or silently:
 
 ```powershell
-msiexec /x OpenTheWindows-0.2.0-win-x64.msi /qn
+msiexec /x OpenTheWindows-0.3.0-win-x64.msi /qn
 ```
 
 The uninstall removes the Event Log source. It keeps `C:\ProgramData\OpenTheWindows` (journals and

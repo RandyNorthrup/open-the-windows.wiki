@@ -6,7 +6,7 @@ a profile, Intune and scripts, Group Policy, the Event Log, and verifying releas
 ## Install silently
 
 ```powershell
-msiexec /i OpenTheWindows-0.2.0-win-x64.msi /qn
+msiexec /i OpenTheWindows-0.3.0-win-x64.msi /qn
 ```
 
 The MSI is per-machine only. It installs to `C:\Program Files\Open the Windows\{app,cli}`, adds
@@ -31,7 +31,7 @@ a portable copy under Downloads does not.
 
 3. Apply it, then keep it in place with the remediation task or Intune (below).
 
-Settings your organisation already manages through MDM or Group Policy are reported and left alone.
+Settings your organization already manages through MDM or Group Policy are reported and left alone.
 Only `otw apply --break-glass` overrides them, and that is audited as Event 4001.
 
 ## Scheduled remediation and audit tasks
@@ -63,7 +63,7 @@ with `--if-build-changed` added for `--on-build-change`. Each run writes its JSO
 `%ProgramData%\OpenTheWindows\reports\last-remediate.json`. `remediate` applies only drifted
 entries, never prompts, and never overrides a managed setting.
 
-`--what-if` *(new in v0.3.0)* prints the task it would register, in the form
+`--what-if` prints the task it would register, in the form
 `Would install task '\OpenTheWindows\Remediate' (<trigger>, as SYSTEM): "<path to otw.exe>" <arguments>`,
 and needs no elevation.
 
@@ -108,7 +108,7 @@ Exit codes are a stable contract, designed so automation can tell drift from err
 | `3` | Unsupported OS |
 | `4` | Invalid input, including a mistyped command line. Never `1`. |
 | `5` | Not elevated |
-| `6` | Skipped because MDM or Group Policy manages the setting (Windows Update pause or hold) *(new in v0.3.0)* |
+| `6` | Skipped because MDM or Group Policy manages the setting (Windows Update pause or hold) |
 | `3010` | Applied; reboot required |
 
 A detection and remediation script pair, for example for Intune Remediations. Run both as SYSTEM:
@@ -157,12 +157,12 @@ Administrative Templates > Open the Windows**.
 | Policy | Registry value under `HKLM\SOFTWARE\Policies\OpenTheWindows` | Effect |
 | --- | --- | --- |
 | **Require signed profiles** | `RequireSignedProfiles` (DWORD, `1` = required, `0` or absent = not required) | Profile files, profiles imported on the desktop app and `--catalog-dir` files must carry a `<file>.sig` that verifies against a key in `%ProgramData%\OpenTheWindows\trusted-keys`. Built-in profiles and level names are unaffected. |
-| **Limit extended Windows Update pauses** *(new in v0.3.0)* | `MaxExtendedPauseDays` (DWORD, 35 to 365) | The longest extended pause the command line and desktop app allow. A value outside the range is clamped. Not configured means 365; 35 disallows extended pauses. |
+| **Limit extended Windows Update pauses** | `MaxExtendedPauseDays` (DWORD, 35 to 365) | The longest extended pause the command line and desktop app allow. A value outside the range is clamped. Not configured means 365; 35 disallows extended pauses. |
 
 You can also set these values directly, without the template, with any tool that writes machine
 registry policy.
 
-To use signed profiles across a fleet: sign your profiles with your organisation's private key
+To use signed profiles across a fleet: sign your profiles with your organization's private key
 (`otw profile sign`), and put the matching public key in each PC's trust store, for example with
 the same Group Policy object or Intune. See [Profiles](Profiles#signing-profiles).
 
@@ -190,7 +190,7 @@ Open the Windows writes to its own log:
 | 4002 | Information | An extended Windows Update pause was applied |
 | 4003 | Information | Updates were hidden |
 | 4004 | Information | Updates were unhidden |
-| 4005 | Information | A Windows Update repair ran *(new in v0.3.0)* |
+| 4005 | Information | A Windows Update repair ran |
 | 9000 | Error | An error, such as a pre-flight block, a user hive that could not be loaded, or a failed journal write |
 
 Read recent events:
@@ -212,7 +212,7 @@ source is not registered.
 | `%ProgramData%\OpenTheWindows\audit` | Monthly audit JSON-lines files |
 | `%ProgramData%\OpenTheWindows\reports` | `last-remediate.json` from the remediation task |
 | `%ProgramData%\OpenTheWindows\profiles` | Profile files copied for the task and the logon fallback |
-| `%ProgramData%\OpenTheWindows\trusted-keys` | Public keys trusted to sign profiles and catalogue files |
+| `%ProgramData%\OpenTheWindows\trusted-keys` | Public keys trusted to sign profiles and catalog files |
 | `%ProgramData%\OpenTheWindows\state` | The policy-ownership ledger and the persistence-watch baseline |
 | `%LocalAppData%\OpenTheWindows` | Desktop app settings (`gui-settings.json`), its error log (`gui-errors.log`), and per-user journal and audit files for `--user-scope` runs |
 

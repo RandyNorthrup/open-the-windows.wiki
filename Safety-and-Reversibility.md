@@ -9,7 +9,7 @@ recorded, and what the engine refuses to do whatever it is asked.
 The desktop app and the command line use the same engine, and every run follows these steps:
 
 1. **Plan.** The engine reads the current state of every selected entry and decides what to do
-   with each one: apply it, skip it (already in place), leave it (managed by your organisation),
+   with each one: apply it, skip it (already in place), leave it (managed by your organization),
    skip it (not applicable here), block it (risk not allowed, or a dependency missing), or refuse
    it (a safety rule forbids it). Entries are ordered by their dependencies. If two selected
    entries conflict, the whole run is rejected before anything changes.
@@ -34,8 +34,8 @@ The desktop app and the command line use the same engine, and every run follows 
     needs (none, Explorer restart, sign-out or reboot). If you asked for it, Explorer restarts in
     the signed-in user's own session.
 
-Preview any run first: `--what-if` on the command line, or the preview step of the desktop app's
-review-and-apply dialog.
+Preview any run first: `--what-if` on the command line, or the review step of the desktop app
+([Review and Apply](Review-and-Apply)).
 
 ## Verification
 
@@ -63,13 +63,13 @@ to get it back (`otw catalog show <id>`).
 ## Revert
 
 Revert restores the exact state captured before an earlier run. A revert is itself a journaled
-run, so it shows in History and can be reverted too.
+run, so it shows in History too.
 
 | What to undo | Command line | Desktop app (History) |
 | --- | --- | --- |
-| A whole run | `otw revert <run-id>` or `otw revert last` | **Revert run…** |
-| One entry of a run *(new in v0.3.0)* | `otw revert <run-id> --entry <id>` (repeatable) | **Revert entry…** |
-| Everything the tool changed *(new in v0.3.0)* | `otw revert --all` | **Undo everything…** |
+| A whole run | `otw revert <run-id>` or `otw revert last` | **Undo run…** |
+| One entry of a run | `otw revert <run-id> --entry <id>` (repeatable) | **Undo setting…** |
+| Everything the tool changed | `otw revert --all` | **Undo everything…** |
 
 `last` means the newest run whose journal verifies. `--all` reverts every run that is not already
 reverted, newest first, so later changes are unwound before the earlier ones they built on.
@@ -90,13 +90,14 @@ If a check fails, nothing is changed and the reason is shown:
 | `Run <id> (<profile>, <time>) changed some of the same settings later; reverting would overwrite them. Revert that run first, or pass --force.` | Revert the later run first, or use `--force` |
 | `Run <id> did not finish; the next apply or revert recovers it automatically.` | Run any apply or revert |
 
-`--force` (command line only, *new in v0.3.0*) skips the "already reverted" and "later run"
+`--force` (command line only) skips the "already reverted" and "later run"
 checks. It never skips the journal and safety checks.
 
 Revert also loads the registry hives of users who have signed out since an all-users run, so
 their settings are restored too, and it starts again a service the apply had stopped.
 
-> A revert run cannot itself be reverted *(new in v0.3.0)*: that would re-apply the original changes without their plan, gates or confirmations. Apply the profile again instead. `otw revert last` therefore always picks the newest *apply* run.
+> A revert run cannot itself be reverted: that would re-apply the original changes without their
+> plan, gates or confirmations. Apply the profile again instead. `otw revert last` therefore always picks the newest *apply* run.
 
 ## Journal and integrity
 
@@ -134,7 +135,7 @@ Before an apply that will change something, the engine requests a System Restore
 | --- | --- |
 | One command-line run | `--no-restore-point` |
 | A profile | `"restorePoint": false` in its options |
-| The desktop app | **Settings > Create a System Restore point before applying** |
+| The desktop app | **Settings > Create a System Restore point first** |
 
 The run continues whatever happens to the restore point, and reports its status:
 
@@ -151,7 +152,7 @@ do not request a restore point.
 
 ## Run lock and crash recovery
 
-Apply, revert and recovery are serialised machine-wide, so the desktop app, the command line and
+Apply, revert and recovery are serialized machine-wide, so the desktop app, the command line and
 the SYSTEM task never interleave. If another run holds the lock for more than 30 seconds, the new
 run stops with `Another apply or revert is running on this machine; try again when it finishes.`
 
@@ -160,7 +161,7 @@ rolled back to its pre-run state, or marked completed if every action had finish
 
 ## Code-level refusals
 
-These rules are built into the engine. They hold for the built-in catalogue, for extra catalogue
+These rules are built into the engine. They hold for the built-in catalog, for extra catalog
 files loaded with `--catalog-dir`, for profiles, and for journals replayed by revert. An entry that
 breaks one is shown as `Refused` and never applied, and the refusal is audited (Event 4000).
 
@@ -187,7 +188,7 @@ exactly what the machine had before.
 **Defender preferences.** No Defender preference that disables a protection (for example
 real-time monitoring or script scanning) may be set.
 
-**Commands.** A catalogue command may only run `powercfg`, `auditpol` or `fsutil`, each with exact
+**Commands.** A catalog command may only run `powercfg`, `auditpol` or `fsutil`, each with exact
 argument shapes. Security-policy values must be plain integers.
 
 **Untrusted executables.** `otw task install` and the all-users logon fallback refuse to register
@@ -195,7 +196,7 @@ an `otw.exe` that a non-administrator could replace or side-load.
 
 ## Managed settings (MDM and Group Policy)
 
-The engine never fights your organisation's management.
+The engine never fights your organization's management.
 
 How a setting is detected as managed:
 
@@ -203,18 +204,18 @@ How a setting is detected as managed:
   Open the Windows wrote it and still owns it. An ownership ledger records the policy values this
   product wrote, so switching profiles and fixing drift keep working.
 - On a device enrolled in MDM (with a management server) or joined to a domain, a live policy
-  value that is neither in the Local GPO nor owned by this product came from the organisation and
+  value that is neither in the Local GPO nor owned by this product came from the organization and
   is managed too.
 
 What happens to a managed setting:
 
-| Where | Behaviour |
+| Where | Behavior |
 | --- | --- |
 | Scan | A managed setting that already has the wanted value is reported as `Managed` and is not drift. A managed setting with a different value is reported as drift, because the machine really differs. |
 | Apply (command line) | Skipped as `Managed`, unless `--break-glass` is given. Break-glass overrides are audited as Event 4001. |
 | Remediate and the scheduled task | Always skipped; remediate never uses break-glass |
 | Desktop app | Always skipped (shown as *Managed by policy*) |
-| Windows Update pause or hold | Nothing changes and the command exits with `6` *(new in v0.3.0)*; the desktop app's Updates page is read-only |
+| Windows Update pause or hold | Nothing changes and the command exits with `6`; the desktop app's Windows Update page is read-only |
 
 How this product writes policy values: through the Local Group Policy object, so they are
 recorded in `Registry.pol` and survive `gpupdate`, and mirrored into the live registry for

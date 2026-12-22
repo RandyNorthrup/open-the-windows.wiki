@@ -1,16 +1,17 @@
 # Startup Apps, App Access and Persistence Watch
 
-*(new in v0.3.0)* These three features need v0.3.0 or later.
-
 | Feature | What it answers | Changes anything? |
 | --- | --- | --- |
-| [Startup apps](#startup-apps) | Which apps start when I sign in, and can I stop one? | Only the on/off switch, journaled and revertable |
+| [Startup apps](#startup-apps) | Which apps start when I sign in, and can I stop one? | Only the on/off switch, recorded and undoable |
 | [App access](#app-access) | Which apps used my camera, microphone or location, and when? | No, read-only |
 | [Persistence watch](#persistence-watch) | What started running automatically since I last looked? | No, apart from its own baseline file |
 
 ## Startup apps
 
-![The Startup page listing startup apps with their on/off state, and the persistence watch below](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/startup.png)
+![The Startup apps page: each app with On or Off, and what was added since the baseline below](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/startup.png)
+
+**When to use it:** when sign-in is slow, or an app opens that you did not ask for. Turning an app off
+here does not remove it; you can still start it yourself.
 
 ### Where startup apps come from
 
@@ -32,7 +33,7 @@ value under `...\Explorer\StartupApproved` that marks the app as off. The app's 
 shortcut is **never** touched, so the app stays installed and registered and can be turned back on.
 
 Each change is a small journaled run (label `startup-apps`), so it appears in **History** and can
-be undone with **Revert run…** or `otw revert`. Turning an app off is a **Caution**-risk change;
+be undone with **Undo run…** or `otw revert`. Turning an app off is a **Caution**-risk change;
 turning it on is **Safe**. The change takes effect at the **next sign-in**.
 
 ### Command line
@@ -68,21 +69,25 @@ otw startup disable "<name>" --location UserRun
 
 ### Desktop app
 
-Open **Startup**. The list loads when you open the page and shows **On** or **Off**, the name, the
+Open **Startup apps**. The list loads when you open the page and shows **On** or **Off**, the name, the
 location and the command line.
 
 | Control | What it does |
 | --- | --- |
 | **Refresh** | Reads the list again |
 | **Turn on** | Lets the selected app start at sign-in again (select an app that is off) |
-| **Turn off…** | Asks you to confirm (the app stays installed, and you can turn it back on here or revert the change from History), then turns it off |
+| **Turn off…** | Asks you to confirm (the app stays installed, and you can turn it back on here or undo the change from History), then turns it off |
 
 The status line then says that the app will no longer start (or will start again) at your next
 sign-in.
 
 ## App access
 
-![The App access page listing which apps used the camera, microphone and location, and when](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/app-access.png)
+![The App access page: which apps used the camera, microphone or location, and when](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/app-access.png)
+
+**When to use it:** when the camera light came on unexpectedly, or to see which apps really need their
+permissions. To stop an app, open **Windows Settings > Privacy & security** and choose the
+permission.
 
 Windows records, for each app, when it last started and stopped using a privacy-sensitive
 capability (in the CapabilityAccessManager consent store). App access reads those times. It never
@@ -120,10 +125,13 @@ or the time, the app, and whether it is a desktop or Store app.
 
 | Control | What it does |
 | --- | --- |
-| **Show every capability** | Also lists contacts, calendar, documents and the other capabilities Windows records |
+| **Show everything recorded** | Also lists contacts, calendar, documents and the other capabilities Windows records |
 | **Refresh** | Reads the recorded use again |
 
 ## Persistence watch
+
+**When to use it:** record a baseline on a clean PC, or right before you install something. Compare
+afterwards to see exactly what was added.
 
 Malware and unwanted installers survive a restart by registering an autostart. The persistence
 watch records every autostart as a **baseline**, then later lists what was added, removed or
@@ -173,7 +181,8 @@ if ($LASTEXITCODE -eq 1) { Write-Warning 'New or changed autostarts since the ba
 
 ### Desktop app
 
-The persistence watch is at the bottom of the **Startup** page.
+The persistence watch is at the bottom of the **Startup apps** page, under **Find out what adds
+itself**.
 
 | Control | What it does |
 | --- | --- |

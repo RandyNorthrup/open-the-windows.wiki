@@ -1,6 +1,6 @@
 # Levels, Risk and Verification
 
-Every catalogue entry carries three labels that decide when it is used:
+Every setting in the catalog (an *entry*) carries three labels that decide when it is used:
 
 | Label | Question it answers | Values |
 | --- | --- | --- |
@@ -14,26 +14,27 @@ Safe.
 ## The level dial
 
 There are six categories (Privacy, Updates, Security, Performance, Debloat, Shell), and each has
-its own dial. Levels are ordered: a higher level includes every entry of the levels below it.
+its own dial. In the desktop app, Updates is the **Update settings** page and Shell is **Taskbar &
+Explorer**. Levels are ordered: a higher level includes every entry of the levels below it.
 
 | Level | Meaning |
 | --- | --- |
 | **Off** | Nothing in the category is changed. Off is a dial position, never an entry's level. |
-| **Basic** | Zero functional loss. Safe for any machine, including managed ones. |
-| **Balanced** | The recommended default. Minor, well-understood trade-offs. |
-| **Strict** | Accepts noticeable functional loss for privacy or security gains. |
-| **Paranoid** | Maximum. Expects you to understand every side effect. |
+| **Basic** | The gentlest set, for any PC. Little that you use every day changes. |
+| **Balanced** | The recommended starting point, with minor, well-understood trade-offs. |
+| **Strict** | More privacy and protection. You will notice some features are gone. |
+| **Paranoid** | The maximum. Read the side effects first: features will stop working. |
 
 Where you set the dial:
 
-- **Desktop app:** the **Level** box on each category page ticks what a profile at that level
-  would apply. You can then tick or untick entries by hand. See [Desktop App](Desktop-App#privacy).
+- **Desktop app:** the **Level** buttons on each settings page tick what a profile at that level
+  would apply. You can then tick or untick entries by hand. See [Choosing Settings](Choosing-Settings).
 - **Command line:** `--profile basic|balanced|strict|paranoid` sets every category to that level.
 - **Profiles:** a profile file sets each category's dial separately. See [Profiles](Profiles).
 
 A level selection uses **Verified** entries only (unless you add `--include-draft`). When two
 selected entries are mutually exclusive variants (for example two lengths of the same deferral),
-the higher-level one is kept, then the one earlier in the catalogue, so every level always gives a
+the higher-level one is kept, then the one earlier in the catalog, so every level always gives a
 plan that can be applied.
 
 Entries that do not apply to this edition, build or architecture are reported as not applicable
@@ -43,8 +44,8 @@ and skipped.
 
 | Risk | Meaning | What you must do to apply it |
 | --- | --- | --- |
-| **Safe** | No known side effects; silently reversible | Nothing extra |
-| **Caution** | Documented, minor side effects (a feature disappears, a UI changes) | Nothing extra. The side effects are listed with the entry. |
+| **Safe** | The mildest changes. Any effect is small and listed with the setting, such as an app that is removed. | Nothing extra |
+| **Caution** | A minor trade-off, listed with the setting, such as a feature that disappears | Nothing extra |
 | **Advanced** | Can break workflows or software; you need to understand the setting | Desktop app: confirm one dialog that lists every Advanced entry in the run. Command line: `--allow-advanced`, or a profile with `allowAdvanced`. |
 | **Breaking** | Known to break something important for some users | Desktop app: type the entry's id. Command line: `--allow-breaking` (or a profile with `allowBreaking`) **and** type the id at the prompt, unless `--yes`. |
 
@@ -59,7 +60,7 @@ More rules around risk:
   flag or profile option.
 - The built-in profiles never include or allow Breaking entries. `otw profile validate` enforces
   this for them.
-- The catalogue itself enforces that Breaking entries are only at Strict or Paranoid, and Advanced
+- The catalog itself enforces that Breaking entries are only at Strict or Paranoid, and Advanced
   entries are never at Basic.
 
 ## Verified and Draft
@@ -85,10 +86,10 @@ How to use Draft entries on purpose:
 | Desktop app | Draft entries are listed with a **Draft** badge; tick them by hand |
 | Profile capture | `otw profile capture --include-draft` also considers Draft entries |
 
-## Catalogue counts
+## Catalog counts
 
-The built-in catalogue has **455 entries**: **429 Verified** and **26 Draft**. These counts are
-taken from the catalogue files on the `main` branch.
+The built-in catalog has **455 entries**: **429 Verified** and **26 Draft**. These counts are
+taken from the catalog files on the `main` branch.
 
 | Category | Entries | Verified | Draft |
 | --- | --- | --- | --- |
@@ -121,7 +122,10 @@ they need the allow flags.
 87 entries apply only to some editions (for example Pro, Enterprise and Education). On other
 editions they are reported as not applicable, and the desktop app does not list them.
 
-Browse the catalogue yourself:
+Every setting is explained in the settings reference: [Privacy](Privacy-Settings),
+[Security](Security-Settings), [Performance](Performance-Settings), [Debloat](Debloat-Settings),
+[Taskbar and Explorer](Taskbar-and-Explorer-Settings) and
+[Windows Update](Windows-Update-Settings). Or browse the catalog on the command line:
 
 ```powershell
 otw catalog list --category Security --level Balanced

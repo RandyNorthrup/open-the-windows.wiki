@@ -6,22 +6,33 @@ their permissions. Windows' own repair service (`WaaSMedicSvc`) reverts those ha
 the Microsoft Store and Defender.
 
 Everything here is available on the command line (`otw updates`) and on the desktop app's
-**Updates** page.
+**Windows Update** page. For lasting rules, such as always getting updates a month later, use the
+[Update settings](Windows-Update-Settings) instead.
 
-![The Updates page with status, pause presets, extended pause, feature-update hold, repair and hide controls](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/updates.png)
+**When to use what:**
+
+| Situation | Use |
+| --- | --- |
+| A trip, a deadline or an event: no updates for a few days | [Pause](#pause) |
+| You want security updates, but not the yearly new version yet | [Stay on a release](#hold-feature-updates-at-a-release) |
+| One update breaks something | [Hide it](#hide-and-unhide-one-update) |
+| Updates are stuck or keep failing | [Repair](#repair-a-stuck-update-client) |
+| A long freeze that you have thought through | [Extended pause](#extended-pause) |
+
+![The Windows Update page: status, pause buttons, stay on a release, longer pause, repair and hide](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/updates.png)
 
 | Task | Command line | Desktop app |
 | --- | --- | --- |
 | See the status | `otw updates status` | **Refresh status** |
 | Pause up to 35 days | `otw updates pause --days <1-35>` | **7 days**, **14 days**, **35 days** |
-| Pause longer | `otw updates pause --days <n> --extended` | **Pause (extended)…** |
+| Pause longer | `otw updates pause --days <n> --extended` | **Pause for longer…** |
 | Resume | `otw updates resume` | **Resume now** |
 | Hide one update | `otw updates hide --kb <id>` | **Hide** |
 | Unhide it | `otw updates unhide --kb <id>` | **Unhide** |
 | List hidden updates | `otw updates hidden` | **Refresh hidden** |
-| Hold feature updates at a release *(new in v0.3.0)* | `otw updates target --version <version>` | **Hold…** |
-| Clear the hold *(new in v0.3.0)* | `otw updates target --clear` | **Clear hold** |
-| Repair a stuck update client *(new in v0.3.0)* | `otw updates repair` | **Repair…** |
+| Stay on a Windows release | `otw updates target --version <version>` | **Hold…** |
+| Clear the hold | `otw updates target --clear` | **Clear hold** |
+| Repair a stuck update client | `otw updates repair` | **Repair…** |
 
 Every change needs an elevated terminal (the desktop app is always elevated). `--what-if`
 previews need no elevation.
@@ -33,8 +44,8 @@ otw updates status
 ```
 
 ```text
-Windows 25H2 (Professional, Consumer servicing)
-End of servicing: 2027-10-12 (in 338 day(s))
+Windows 26H2 (Professional, Consumer servicing)
+End of servicing: 2028-10-10 (in 658 days)
 Updates not paused.
 ```
 
@@ -48,7 +59,8 @@ The status shows:
 - any feature-update hold, with its own end-of-servicing countdown and warning.
 
 End-of-servicing dates come from a calendar built into the product, taken from Microsoft's
-lifecycle pages. `otw updates status --json` *(new in v0.3.0)* gives the same data for scripts.
+[release information](https://learn.microsoft.com/windows/release-health/windows11-release-information)
+page. `otw updates status --json` gives the same data for scripts.
 
 ## Pause
 
@@ -60,7 +72,7 @@ otw updates pause --days 35 --what-if
 A pause writes the same six values the Settings app's **Pause updates** button writes, under
 `HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings`: the start and end of the overall pause, the
 feature-update pause and the quality-update pause. It is a journaled run (label `updates-pause`),
-so it shows in History and can be reverted like any other change.
+so it shows in History and can be undone like any other change.
 
 **The 35-day limit cannot be stepped around.** Pausing again while a pause is in force keeps the
 original start date, and the limit covers the whole uninterrupted pause. A re-pause that would go
@@ -89,8 +101,6 @@ otw updates pause --days 90 --extended
 
 ### Limit it by policy
 
-> New in v0.3.0.
-
 Administrators can lower the extended limit with the **Limit extended Windows Update pauses**
 policy (`MaxExtendedPauseDays`, 35 to 365 days; a value outside that range is clamped). Set it to
 35 to disallow extended pauses entirely. Not configured means 365. The limit applies to the
@@ -106,7 +116,7 @@ Resume reverts **every** active pause this tool set, newest first, so stacked pa
 unwound. It then triggers a fresh update scan (`usoclient StartScan`).
 
 If updates were paused from the Settings app instead, resume ends that pause too, by moving its
-end time to now *(new in v0.3.0)*. That is also a journaled run (label `updates-resume`), so it
+end time to now. That is also a journaled run (label `updates-resume`), so it
 can be reverted.
 
 ## Managed devices
@@ -117,8 +127,8 @@ When MDM or Group Policy manages Windows Update, pause and hold change nothing:
 Windows Update is managed by MDM or Group Policy on this device; the pause was not applied.
 ```
 
-The command exits with `6` *(new in v0.3.0)*, so automation never mistakes "skipped" for
-"done". On the desktop app, a banner says *Windows Update is managed by your organisation* and the
+The command exits with `6`, so automation never mistakes "skipped" for
+"done". On the desktop app, a banner says *Windows Update is managed by your organization* and the
 pause, resume, hold and hide controls are read-only. Those controls stay disabled until you select
 **Refresh status**, so a managed device is never treated as unmanaged.
 
@@ -140,11 +150,9 @@ otw updates hidden
 
 ## Hold feature updates at a release
 
-> New in v0.3.0.
-
 ```powershell
 otw updates target --list
-otw updates target --version 25H2
+otw updates target --version 26H2
 otw updates target --clear
 ```
 
@@ -166,8 +174,6 @@ that version keep installing; only the move to a newer feature update waits.
 
 ## Repair a stuck update client
 
-> New in v0.3.0.
-
 ```powershell
 otw updates repair --what-if
 otw updates repair
@@ -185,11 +191,12 @@ Any download in progress starts over. The repair is written to the Event Log as 
 is not a journaled run, so it does not appear in History. The renamed folders stay where they are
 until you delete them.
 
-## Update settings in the catalogue
+## Update settings in the catalog
 
-The **Updates** category of the catalogue has 25 entries, all Verified, such as excluding drivers
-from Windows Update, no automatic restart while users are signed in, and Delivery Optimization
-limits. They are applied through levels and profiles like any other entry:
+The app's **Update settings** page has 25 lasting settings, such as excluding drivers from Windows
+Update, no automatic restart while users are signed in, and Delivery Optimization limits. Each one is
+explained in [Windows Update Settings](Windows-Update-Settings). On the command line they are the
+**Updates** category, applied through levels and profiles like any other setting:
 
 ```powershell
 otw catalog list --category Updates

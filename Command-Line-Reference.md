@@ -10,14 +10,12 @@ otw --help
 otw updates pause --help
 ```
 
-Items marked *(new in v0.3.0)* need v0.3.0 or later. See [Home](Home#version-note).
-
 ## Contents
 
 | Group | Commands |
 | --- | --- |
 | Machine | [doctor](#otw-doctor), [health](#otw-health), [users](#otw-users), [check-update](#otw-check-update) |
-| Catalogue and profiles | [catalog](#otw-catalog), [profile](#otw-profile) |
+| Catalog and profiles | [catalog](#otw-catalog), [profile](#otw-profile) |
 | Scan, apply and undo | [scan](#otw-scan), [apply](#otw-apply), [remediate](#otw-remediate), [revert](#otw-revert), [history](#otw-history) |
 | Audits | [audit](#otw-audit) |
 | Windows Update | [updates](#otw-updates) |
@@ -34,9 +32,9 @@ Exit codes are a contract: values never change once released. `otw --help` lists
 | `1` | Drift | `scan` found drift; `audit run` found failing rules; `watch diff` found changes |
 | `2` | Error | The command failed. Details are on stderr and in the audit log. |
 | `3` | Unsupported OS | Not a supported Windows 11 client build (see `otw doctor`) |
-| `4` | Invalid input | A bad argument, profile, catalogue or baseline, including a mistyped command line |
+| `4` | Invalid input | A bad argument, profile, catalog or baseline, including a mistyped command line |
 | `5` | Elevation required | The command needs an elevated (administrator) terminal |
-| `6` | Managed | Nothing was changed because MDM or Group Policy manages the setting *(new in v0.3.0)* |
+| `6` | Managed | Nothing was changed because MDM or Group Policy manages the setting |
 | `3010` | Reboot required | Changes were applied; a reboot completes them (the same value Windows Installer uses) |
 
 Two rules apply to every command:
@@ -65,7 +63,7 @@ a scan at the `balanced` level or above reads the local password and lockout pol
 **JSON.** Most commands take `--json` for scripting. Their help marks the output as a stable
 schema, so scripts can rely on it.
 
-**Catalogue directory.** `--catalog-dir <dir>` loads extra catalogue JSON files; their entries
+**Catalog directory.** `--catalog-dir <dir>` loads extra catalog JSON files; their entries
 override built-in ones with the same id. The same code-level safety rules apply to them, and the
 `RequireSignedProfiles` policy requires them to be signed.
 
@@ -110,7 +108,7 @@ Can apply: no
 
 ## otw catalog
 
-Inspects and validates the tweak catalogue. Read-only.
+Inspects and validates the tweak catalog. Read-only.
 
 `--catalog-dir <dir>` and `--json` can be given to any `catalog` subcommand.
 
@@ -132,7 +130,7 @@ otw catalog list --category Updates --level Basic
 ```text
 ID                               CATEGORY    LEVEL    RISK     STATUS     TITLE
 updates.microsoft-update.enable  Updates     Basic    Safe     Verified   Get updates for other Microsoft products
-1 entries.
+1 entry.
 ```
 
 ### otw catalog show
@@ -155,7 +153,7 @@ Limit diagnostic data to Required
 
 Sets the diagnostic data policy to Required (formerly Basic) so Windows sends only the data needed to keep the device secure and up to date, instead of Optional data (app usage, browsing, inking and typing).
 
-Why: Required is the lowest level honoured on Home and Pro; 'Diagnostic data off' (0) is only honoured on Enterprise, Education and IoT. Windows Update, Defender and Store keep working at Required.
+Why: Required is the lowest level honored on Home and Pro; 'Diagnostic data off' (0) is only honored on Enterprise, Education and IoT. Windows Update, Defender and Store keep working at Required.
 Requires: None
 Actions:
   - Registry: RegistryAction { Hive = LocalMachine, Path = SOFTWARE\Policies\Microsoft\Windows\DataCollection, Name = AllowTelemetry, Type = Dword, Value = 1, Default = , ValueKind = Policy, Kind = Registry }
@@ -172,7 +170,7 @@ Verified on: 26200 Pro 2026-08-17
 otw catalog validate [--catalog-dir <dir>] [--json]
 ```
 
-Validates the built-in catalogue, plus `--catalog-dir`, against the schema and the structural and
+Validates the built-in catalog, plus `--catalog-dir`, against the schema and the structural and
 safety rules.
 
 ```powershell
@@ -180,13 +178,13 @@ otw catalog validate
 ```
 
 ```text
-Catalogue valid: 455 entries, 0 warning(s).
+Catalog valid: 455 entries, 0 warnings.
 ```
 
 | Exit (all `catalog` subcommands) | When |
 | --- | --- |
 | `0` | Success |
-| `4` | Invalid catalogue, invalid or unknown entry id |
+| `4` | Invalid catalog, invalid or unknown entry id |
 
 ## otw profile
 
@@ -242,7 +240,7 @@ Applies to: editions [], builds *..*, arch []
 otw profile validate <profile> [--catalog-dir <dir>] [--json]
 ```
 
-Validates a profile against the schema and the catalogue: referenced ids must exist, and built-in
+Validates a profile against the schema and the catalog: referenced ids must exist, and built-in
 profiles may never include or allow Breaking entries.
 
 ```powershell
@@ -250,7 +248,7 @@ otw profile validate home
 ```
 
 ```text
-Profile 'home' valid: 0 warning(s).
+Profile 'home' valid: 0 warnings.
 ```
 
 ### otw profile sign
@@ -300,13 +298,11 @@ Signature valid (alg ES256, keyId 7c604ebd94a35b2642335fa1e444a315c08791cf61db71
 
 ### otw profile capture
 
-> New in v0.3.0.
-
 ```text
 otw profile capture --out <file> [--id <id>] [--name <name>] [--include-draft]
 ```
 
-Writes a profile of the catalogue settings this PC already has, so you can apply the same
+Writes a profile of the catalog settings this PC already has, so you can apply the same
 configuration to other PCs. It scans only; nothing on this PC changes. Run it from an elevated
 terminal: some of the settings it reads need administrator rights.
 
@@ -321,7 +317,7 @@ terminal: some of the settings it reads need administrator rights.
 otw profile capture --out .\reference-pc.json --id reference-pc --name "Reference PC"
 ```
 
-The output is `Wrote profile '<id>' to <file>: <n> setting(s) of <m> scanned were already in place.`
+The output is `Wrote profile '<id>' to <file>: <n> settings of <m> scanned were already in place.`
 
 | Exit | When |
 | --- | --- |
@@ -342,7 +338,7 @@ otw scan --profile <profile> | --only <id> [options]
 | Option | Description |
 | --- | --- |
 | `--profile` | A level, a built-in profile id or a profile file (required unless `--only`) |
-| `--catalog-dir` | Extra catalogue files |
+| `--catalog-dir` | Extra catalog files |
 | `--include-draft` | Include Draft entries. Applies to levels; a named profile carries its own setting. |
 | `--only` | Scan only this entry id (plus the entries it depends on); includes Draft |
 | `--json` | Write a JSON report |
@@ -359,7 +355,7 @@ otw scan --only privacy.diagnostic-data.required-only
 
 ```text
 Profile 'only:privacy.diagnostic-data.required-only' on Windows 11 Pro build 26200.9711
-1 entr(y/ies): 0 compliant, 1 drift, 0 managed.
+1 entry: 0 compliant, 1 drift, 0 managed.
   DRIFT  privacy.diagnostic-data.required-only
 Drift detected.
 ```
@@ -389,7 +385,7 @@ otw apply --profile <profile> | --only <id> [options]
 | Option | Description |
 | --- | --- |
 | `--profile` | A level, a built-in profile id or a profile file (required unless `--only`) |
-| `--catalog-dir` | Extra catalogue files |
+| `--catalog-dir` | Extra catalog files |
 | `--include-draft` | Include Draft entries (levels only; a named profile carries its own setting) |
 | `--only` | Apply only this entry id, plus the entries it depends on; includes Draft |
 | `--what-if` | Plan only; change nothing (no elevation needed) |
@@ -402,7 +398,7 @@ otw apply --profile <profile> | --only <id> [options]
 | `--json` | Emit the result as JSON |
 
 A built-in or file profile's own options (restore point, Explorer restart, allow Advanced or
-Breaking) are the defaults; the flags can only turn behaviour on, except `--no-restore-point`.
+Breaking) are the defaults; the flags can only turn behavior on, except `--no-restore-point`.
 
 When Breaking entries are confirmed, the prompt goes to stderr:
 `Breaking change '<id>'. Type the id to confirm:`. A `--json` run cannot prompt, so it must carry
@@ -460,7 +456,7 @@ otw remediate --profile <profile> [options]
 | Option | Description |
 | --- | --- |
 | `--profile` | A level, a built-in profile id or a profile file |
-| `--catalog-dir` | Extra catalogue files |
+| `--catalog-dir` | Extra catalog files |
 | `--include-draft` | Include Draft entries (levels only) |
 | `--what-if` | Plan only; change nothing |
 | `--no-restore-point` | Do not request a System Restore point (a profile may also opt out) |
@@ -501,10 +497,10 @@ otw revert --all [--what-if] [--force] [--restart-explorer]
 | Argument or option | Description |
 | --- | --- |
 | `<run>` | A run id (GUID) from `otw history`, or `last` for the most recent *apply* run whose journal verifies (never a revert run) |
-| `--entry` | Revert only this entry of the run. Repeat it for more entries. *(new in v0.3.0)* |
-| `--all` | Undo everything: revert every run this product made that is not already reverted, newest first. Not combined with `<run>` or `--entry`. *(new in v0.3.0)* |
+| `--entry` | Revert only this entry of the run. Repeat it for more entries. |
+| `--all` | Undo everything: revert every run this product made that is not already reverted, newest first. Not combined with `<run>` or `--entry`. |
 | `--what-if` | Plan only; change nothing |
-| `--force` | Revert even if the run was already reverted or a later run changed the same settings (overwriting them) *(new in v0.3.0)* |
+| `--force` | Revert even if the run was already reverted or a later run changed the same settings (overwriting them) |
 | `--restart-explorer` | Restart Explorer for entries that need it |
 | `--json` | Emit the result as JSON (single run only) |
 
@@ -516,7 +512,7 @@ otw revert --all --what-if
 
 A refused revert prints the reason per entry and `Revert of run <id> refused; nothing was changed.`
 `--all` prints one line per run and ends with `Every change this product made has been reverted.`
-or `<n> run(s) could not be reverted; see above.`
+or `<n> runs could not be reverted; see above.`
 
 | Exit | When |
 | --- | --- |
@@ -574,7 +570,7 @@ otw audit run --baseline <id|file> [--catalog-dir <dir>] [--json|--csv|--html|--
 | Option | Description |
 | --- | --- |
 | `--baseline` | **Required.** A baseline id from `otw audit list`, or a path to a baseline file |
-| `--catalog-dir` | Extra catalogue files |
+| `--catalog-dir` | Extra catalog files |
 | `--json` | JSON report with an integrity hash (add `--sign` to sign it) |
 | `--csv` | CSV report, one row per rule |
 | `--html` | Self-contained HTML report: score, summary and per-severity tables |
@@ -603,14 +599,14 @@ otw audit validate [--catalog-dir <dir>] [--baseline-dir <dir>] [--json]
 ```
 
 Validates the built-in baselines, plus those in `--baseline-dir` (which override built-in ones by
-id), against the schema, the catalogue ids and the health-check ids.
+id), against the schema, the catalog ids and the health-check ids.
 
 ```powershell
 otw audit validate
 ```
 
 ```text
-Baselines valid: 3 baseline(s), 48 rule(s), 0 warning(s).
+Baselines valid: 3 baselines, 48 rules, 0 warnings.
 ```
 
 | Exit (`list`, `validate`) | When |
@@ -632,7 +628,7 @@ Security event-log size and the local security policy) report `Unknown` without 
 rights.
 
 The checks: Defender real-time protection, Tamper Protection, Secure Boot, TPM present and ready,
-BitLocker on the OS volume, virtualisation-based security, LSA protection (RunAsPPL), Kernel DMA
+BitLocker on the OS volume, virtualization-based security, LSA protection (RunAsPPL), Kernel DMA
 protection, Windows build in support, local administrators, device join state, Windows Hello
 enrolment, firewall on all profiles, Remote Desktop exposure, SMB hardening, remote-management
 services, Sudo and Developer Mode, Smart App Control / WDAC, vulnerable-driver blocklist, core
@@ -679,7 +675,7 @@ also prints a warning on stderr.
 | `3` | Unsupported OS |
 | `4` | Days out of range, including a re-pause that would exceed the limit |
 | `5` | Not elevated |
-| `6` | Windows Update is managed by MDM or Group Policy; nothing changed *(new in v0.3.0)* |
+| `6` | Windows Update is managed by MDM or Group Policy; nothing changed |
 
 ### otw updates resume
 
@@ -688,7 +684,7 @@ otw updates resume [--what-if]
 ```
 
 Clears every pause this tool set and triggers an update scan. It also ends a pause set in the
-Settings app *(new in v0.3.0)*.
+Settings app.
 
 ```powershell
 otw updates resume
@@ -708,15 +704,14 @@ otw updates status [--json]
 ```
 
 Shows the running version, end-of-servicing date, pause state and any feature-update hold.
-`--json` is *new in v0.3.0*.
 
 ```powershell
 otw updates status
 ```
 
 ```text
-Windows 25H2 (Professional, Consumer servicing)
-End of servicing: 2027-10-12 (in 338 day(s))
+Windows 26H2 (Professional, Consumer servicing)
+End of servicing: 2028-10-10 (in 658 days)
 Updates not paused.
 ```
 
@@ -743,8 +738,8 @@ otw updates unhide --kb <id> [--what-if] [--json]
 | Option | Description |
 | --- | --- |
 | `--kb` | **Required.** Knowledge-base id, written `KB5063878` or `5063878` |
-| `--what-if` | Report how many discovered updates would change; change nothing; no elevation needed *(new in v0.3.0)* |
-| `--json` | Emit the outcome as JSON *(new in v0.3.0)* |
+| `--what-if` | Report how many discovered updates would change; change nothing; no elevation needed |
+| `--json` | Emit the outcome as JSON |
 
 ```powershell
 otw updates hide --kb KB5063878 --what-if
@@ -760,8 +755,6 @@ otw updates hide --kb KB5063878
 | `5` | Not elevated (`hide`, `unhide`, unless `--what-if`) |
 
 ### otw updates target
-
-> New in v0.3.0.
 
 ```text
 otw updates target --version <version> [--what-if] [--json]
@@ -799,8 +792,6 @@ otw updates target --version 25H2
 | `6` | Windows Update is managed by MDM or Group Policy; nothing changed |
 
 ### otw updates repair
-
-> New in v0.3.0.
 
 ```text
 otw updates repair [--what-if] [--json]
@@ -841,7 +832,7 @@ otw task install --audit <baseline-id> --out <path> [--daily|--weekly|--on-logon
 | `--weekly` | Run once a week |
 | `--on-logon` | Run at every user logon |
 | `--on-build-change` | Run at system start, re-applying only after a feature update (a build or update-revision change) |
-| `--what-if` | Show the task that would be registered (path, trigger, account and command line); change nothing; no elevation needed *(new in v0.3.0)* |
+| `--what-if` | Show the task that would be registered (path, trigger, account and command line); change nothing; no elevation needed |
 
 Both tasks run as SYSTEM with highest privileges and are hidden. An existing task of the same name
 is replaced. The command refuses an `otw.exe` that a non-administrator could change, and copies a
@@ -868,7 +859,7 @@ otw task remove [--what-if]
 
 Removes the remediation task (`\OpenTheWindows\Remediate`) and every per-user logon fallback
 component an all-users apply registered. It does not remove the audit task. `--what-if`
-*(new in v0.3.0)* reports whether the task is there and how many logon fallback components
+ reports whether the task is there and how many logon fallback components
 would go, changes nothing and needs no elevation.
 
 ```powershell
@@ -901,8 +892,6 @@ otw eventlog status
 Event Log source 'OTW' in log 'OpenTheWindows': registered.
 ```
 
-`status --json` is *new in v0.3.0*.
-
 | Exit | When |
 | --- | --- |
 | `0` | Success (`install` is safe to repeat) |
@@ -926,8 +915,6 @@ Each line is `<SID>  loaded|not loaded  <profile path>`.
 | `0` | Success |
 
 ## otw startup
-
-> New in v0.3.0.
 
 Lists the apps Windows starts at sign-in, and turns one on or off with the same switch Task
 Manager uses. See [Startup Apps, App Access and Persistence Watch](Startup-Apps-App-Access-and-Persistence-Watch).
@@ -962,8 +949,6 @@ otw startup disable "Docker Desktop"
 
 ## otw access
 
-> New in v0.3.0.
-
 Shows which apps recently used the camera, microphone or location, and which are using one right
 now. Read-only.
 
@@ -989,8 +974,6 @@ otw access --all
 | `3` | Unsupported OS |
 
 ## otw watch
-
-> New in v0.3.0.
 
 Records every autostart as a baseline, then lists what changed since. Read-only apart from the
 baseline file. Both subcommands need an elevated terminal, so they see the same set.
@@ -1031,7 +1014,7 @@ otw check-update
 ```
 
 ```text
-Running 0.2.0; GitHub latest is 0.2.0.
+Running 0.3.0; GitHub latest is 0.3.0.
 ```
 
 | Exit | When |

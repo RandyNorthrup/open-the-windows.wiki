@@ -1,7 +1,12 @@
 # Security Baseline Audits
 
-`otw audit` scores a PC against a security baseline and reports each control as pass, fail or
-needing a human decision. Audits are **read-only**: they never change the machine.
+A security baseline is a published checklist for a well-protected PC. `otw audit` scores a PC against
+one and reports each control as pass, fail or needing a human decision. Audits are **read-only**:
+they never change the machine.
+
+**When to use it:** when a customer, insurer or policy asks for STIG, CIS or the Microsoft baseline,
+or when you want to see how far a PC is from one. A home PC does not need a high score; the
+baselines are written for organizations and turn off things people use.
 
 ## The built-in baselines
 
@@ -19,7 +24,7 @@ A rule is checked in one of three ways:
 
 | Rule type | How it is evaluated |
 | --- | --- |
-| Catalogue-backed | It names catalogue entries; the audit scans them, read-only |
+| Catalog-backed | It names catalog entries; the audit scans them, read-only |
 | Health-check-backed | It names one machine health check. Two STIG rules work this way: `V-253257` (Secure Boot) and `V-253259` (BitLocker). |
 | Manual | Neither; the report marks it `Manual` for a person to confirm |
 
@@ -40,7 +45,7 @@ Without a report format, a text summary prints:
 ```text
 <baseline title> (<baseline id>) on <Windows product> build <build>
 Score: <0-100> / 100
-<n> rule(s): <n> pass, <n> fail, <n> n/a, <n> manual, <n> unknown.
+<n> rules: <n> pass, <n> fail, <n> n/a, <n> manual, <n> unknown.
   FAIL  [<severity>] <rule id>  <rule title>
 ```
 
@@ -54,8 +59,11 @@ No elevation is needed, but some health checks report `Unknown` without it. Run 
 elevated terminal for the fullest result.
 
 On the desktop app, **Dashboard > Score this machine** audits against all three baselines and shows
-each score. On the **Security** page, the baseline filter lists only the entries a baseline refers
-to, so you can apply them. See [Desktop App](Desktop-App#dashboard).
+each score. On the **Security** page, the baseline filter lists only the settings a baseline refers
+to, so you can apply them. See [Dashboard and Health Checks](Dashboard-and-Health-Checks) and
+[Choosing Settings](Choosing-Settings#security).
+
+![The Security page, filtered to the settings the CIS baseline asks for](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/security.png)
 
 ## Outcomes
 
@@ -67,7 +75,7 @@ to, so you can apply them. See [Desktop App](Desktop-App#dashboard).
 | **Manual** | Needs a human decision: a manual-only rule, or a setting managed by policy |
 | **Unknown** | Could not be determined, for example because it needs elevation |
 
-How catalogue-backed rules are decided:
+How catalog-backed rules are decided:
 
 - A rule with several entries takes the **worst** result. Not-applicable entries are ignored unless
   every entry is not applicable.
@@ -106,7 +114,7 @@ the report is JSON.
 | Option | Report |
 | --- | --- |
 | `--json` | The full report wrapped with a SHA-256 integrity hash of its canonical JSON, so a collector can detect tampering. Add `--sign <pem>` to add an ES256 signature over the same bytes. |
-| `--csv` | One row per rule. Cells that would start a spreadsheet formula are neutralised. |
+| `--csv` | One row per rule. Cells that would start a spreadsheet formula are neutralized. |
 | `--html` | A single self-contained file with the score, an outcome summary and one table per severity |
 | `--sarif` | SARIF 2.1.0, with the baseline rule ids as SARIF rule ids, for code-scanning dashboards |
 
@@ -160,7 +168,7 @@ otw audit validate --baseline-dir .\baselines
 | `rules[].ruleId` | The framework's control id |
 | `rules[].title` | Up to 200 characters |
 | `rules[].severity` | `CAT I`, `CAT II`, `CAT III`, `L1`, `L2`, `BL`, `NG` or `Baseline` |
-| `rules[].tweakIds` | Catalogue entry ids that satisfy the rule (may be empty) |
+| `rules[].tweakIds` | Catalog entry ids that satisfy the rule (may be empty) |
 | `rules[].checkOnly` | Optional: `{ "healthCheckId": "<id>" }` to use a health check instead |
 | `rules[].sources` | At least one `https` link |
 
@@ -170,7 +178,7 @@ A rule from the built-in STIG baseline that uses a health check:
 { "ruleId": "V-253257", "title": "Require UEFI Secure Boot to be enabled on the system.", "severity": "CAT II", "tweakIds": [], "checkOnly": { "healthCheckId": "boot.secure-boot" }, "sources": ["https://cyber.trackr.live/stig/Windows_11/2/7", "https://www.cyber.mil/stigs/downloads/"] }
 ```
 
-Validation checks every referenced entry id against the catalogue and every `healthCheckId`
+Validation checks every referenced entry id against the catalog and every `healthCheckId`
 against the health checks. A baseline in `--baseline-dir` overrides a built-in one with the same
 id.
 

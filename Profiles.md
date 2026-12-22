@@ -1,9 +1,13 @@
 # Profiles
 
-A **profile** applies a curated set of catalogue entries in one step. It sets a level dial for
-each of the six categories, can force entries in or out, and says whom it applies to and how.
+A **profile** is a ready-made set of settings. It sets a level for each of the six categories, can
+force single settings in or out, and says whom it applies to and how.
 
-![The Profiles page with the built-in profiles, their signing state and what each one changes](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/profiles.png)
+**When to use it:** to set up a PC in one go, to set up several PCs the same way, or to keep a PC the
+way you want it after Windows updates. To pick setting by setting, see
+[Choosing Settings](Choosing-Settings).
+
+![The Profiles page: the built-in profiles on the left, how far the selected one goes on the right](https://raw.githubusercontent.com/RandyNorthrup/open-the-windows/main/assets/screenshots/profiles.png)
 
 ## Built-in profiles
 
@@ -59,7 +63,7 @@ otw profile show enterprise-workstation
 | --- | --- |
 | Command line | `otw scan --profile home`, `otw apply --profile home`, `otw remediate --profile home`, `otw task install --profile home` |
 | Your own file | Pass a path instead of an id: `otw apply --profile .\team.json` |
-| Desktop app | **Profiles** page: select a profile, then **Review & apply…** |
+| Desktop app | **Profiles** page: select a profile, read **How far it goes** and **Good to know**, then **Review & apply…** |
 
 The desktop app's **Enterprise mode** setting hides the consumer-only profiles (**Home** and
 **Gamer**) from the Profiles page.
@@ -76,7 +80,7 @@ have no profile options of their own.
 3. Remove every id in `exclude`. Exclude always wins.
 4. Keep only entries that apply to this PC's edition, build and architecture.
 5. Settle conflicting entries so the plan can always be applied: an explicitly included entry
-   wins, then the higher level, then the one earlier in the catalogue.
+   wins, then the higher level, then the one earlier in the catalog.
 
 The run's risk gate still applies afterwards: an Advanced entry, even an included one, needs
 `allowAdvanced` in the profile or `--allow-advanced`, and a Breaking entry needs `allowBreaking`
@@ -157,9 +161,7 @@ in line at their next sign-in:
 
 ## Capture a PC as a profile
 
-> New in v0.3.0.
-
-Capture scans a PC and writes a profile of the catalogue settings it already has, so you can
+Capture scans a PC and writes a profile of the catalog settings it already has, so you can
 reproduce that configuration elsewhere. Nothing on the scanned PC changes.
 
 ```powershell
@@ -184,6 +186,7 @@ terminal, because some of the settings it reads need administrator rights.
 
 On the **Profiles** page:
 
+- **Capture this PC…** saves the Verified settings this PC already has as a profile file (see above).
 - **Import…** loads a `.json` profile, validates it and shows its signing state: *Unsigned*,
   *Signed (trusted)*, *Signed (untrusted key)* or *Invalid signature*. Built-in profiles show
   *Built-in*.
@@ -263,7 +266,7 @@ An administrator can turn on the **Require signed profiles** policy (`RequireSig
 | --- | --- |
 | Profile files passed to `scan`, `apply` and `remediate` | Built-in profiles (`home`, `enterprise-workstation` and so on) |
 | Profiles imported on the desktop app's Profiles page | The level names `basic` … `paranoid` |
-| Extra catalogue files loaded with `--catalog-dir` | |
+| Extra catalog files loaded with `--catalog-dir` | |
 
 A covered file must have a `<file>.sig` that verifies against a key in the trust store. Otherwise
 it is refused:

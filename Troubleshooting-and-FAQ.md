@@ -57,7 +57,7 @@ Unexpected error (SecurityException): Requested registry access is not allowed.
 
 Some settings can only be read with administrator rights. A scan at the `balanced` level or above
 reads the local password and lockout policy with `secedit`, and `otw profile capture` reads
-settings across the whole catalogue. Run them from an elevated terminal.
+settings across the whole catalog. Run them from an elevated terminal.
 
 ### "… is not secured for administrators"
 
@@ -75,6 +75,9 @@ unelevated run refuses to write there. Elevated runs repair the folders.
 ```text
   BLOCKED  PendingReboot: A reboot is pending from earlier servicing; apply after rebooting.
 ```
+
+The desktop app says it in words: *Nothing was changed. Windows is waiting for a restart to finish
+earlier work. Restart this PC, then try again.*
 
 | Check | Fix |
 | --- | --- |
@@ -107,7 +110,7 @@ happens with hand-picked selections.
 
 ### Entries show as Managed
 
-Your organisation manages those settings through MDM or Group Policy, and Open the Windows leaves
+Your organization manages those settings through MDM or Group Policy, and Open the Windows leaves
 them alone. An administrator can override with `otw apply --break-glass` (audited as Event 4001);
 `remediate`, the scheduled task and the desktop app never do. See
 [Safety and Reversibility](Safety-and-Reversibility#managed-settings-mdm-and-group-policy).
@@ -121,7 +124,7 @@ the entry from your profile, or change the policy.
 ### An entry was refused
 
 A code-level safety rule forbids it (for example a protected service or a value that would turn a
-security control off). The built-in catalogue passes these rules; a refusal usually comes from a
+security control off). The built-in catalog passes these rules; a refusal usually comes from a
 custom `--catalog-dir` file. Refusals are audited as Event 4000. See
 [Safety and Reversibility](Safety-and-Reversibility#code-level-refusals).
 
@@ -146,12 +149,18 @@ Type the id exactly as shown. A `--json` run cannot prompt and stops with
 
 `Skipped24h` means Windows declined because a restore point was created recently (within 24 hours
 by default). `Disabled` means System Restore is off for the system drive. The run still goes
-ahead and is still journaled and revertable.
+ahead and is still recorded and can be undone.
+
+### Nothing seems to have changed
+
+Some settings show only after File Explorer restarts, you sign out and in, or the PC restarts. Each
+setting says which, and the results after applying repeat it. If the settings pages still show the
+old state, select **Scan** again.
 
 ### A restart is needed
 
 The result line names it: `ExplorerRestart`, `SignOut` or `Reboot`. A reboot-requiring run exits
-with `3010`. Add `--restart-explorer` (or tick **Restart Explorer when done**) to restart Explorer
+with `3010`. Add `--restart-explorer` (or tick **Restart File Explorer when done**) to restart Explorer
 automatically, or sign out or restart yourself.
 
 ### A Draft entry was not applied
@@ -159,7 +168,10 @@ automatically, or sign out or restart yourself.
 Levels and built-in profiles use Verified entries only. Use `--include-draft`, `--only <id>`, or
 tick it by hand in the desktop app. See [Levels, Risk and Verification](Levels-Risk-and-Verification#verified-and-draft).
 
-## Reverting
+## Undoing
+
+The desktop app says **Undo**; the command line says `revert`. They do the same thing. How to use it:
+[History and Undo](History-and-Undo).
 
 ### The revert was refused
 
@@ -188,7 +200,7 @@ The `Appx` action's `ReinstallHint` says how, for example from the Microsoft Sto
 ### "Windows Update is managed by MDM or Group Policy on this device" (exit 6)
 
 Pause and hold change nothing on a managed device. Ask the administrator who manages updates. On
-the desktop app, the Updates page is read-only in this case.
+the desktop app, the Windows Update page is read-only in this case.
 
 ### The pause was refused (exit 4)
 
@@ -210,10 +222,10 @@ You can only hide an update Windows has already found. Check for updates in Sett
 Windows Home ignores the target-version policy, so `otw updates target` refuses it (exit 4). Pause
 updates instead.
 
-### The Updates page controls are greyed out
+### The Windows Update page controls are grayed out
 
 Select **Refresh status** first. Nothing is read, and no control is enabled, until you do. If the
-banner says Windows Update is managed by your organisation, the controls stay read-only.
+banner says Windows Update is managed by your organization, the controls stay read-only.
 
 ## Automation
 
@@ -268,7 +280,7 @@ Defender, UAC or protected services, and never blocks Microsoft in the hosts fil
 
 ### Can I undo everything?
 
-Yes: `otw revert --all`, or **History > Undo everything…** *(new in v0.3.0)*. Changes that
+Yes: `otw revert --all`, or **History > Undo everything…**. Changes that
 cannot be undone automatically, such as removed apps, are reported as not reversible, with how to
 get them back.
 
@@ -288,7 +300,7 @@ Yes. Some entries apply only to Pro, Enterprise or Education and are skipped as 
 The feature-update hold needs Pro or above. Home has no Group Policy engine, so policy values are
 written to the live policy key directly.
 
-### My PC is managed by my organisation. Will it fight my IT department?
+### My PC is managed by my organization. Will it fight my IT department?
 
 No. Managed settings are reported and left alone. Only an administrator's explicit
 `--break-glass` overrides them, and that is audited.
@@ -310,4 +322,4 @@ Not in a public issue. Use GitHub's private vulnerability reporting on the repos
 (**Security > Report a vulnerability**), or e-mail the maintainer at the address on the GitHub
 profile with the subject `[open-the-windows] security report`. Journals from
 `%ProgramData%\OpenTheWindows\journal` help; redact anything sensitive. You get an
-acknowledgement within 72 hours.
+acknowledgment within 72 hours.
