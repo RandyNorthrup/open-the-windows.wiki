@@ -6,7 +6,7 @@ a profile, Intune and scripts, Group Policy, the Event Log, and verifying releas
 ## Install silently
 
 ```powershell
-msiexec /i OpenTheWindows-0.4.0-win-x64.msi /qn
+msiexec /i OpenTheWindows-0.4.1-win-x64.msi /qn
 ```
 
 The MSI is per-machine only. It installs to `C:\Program Files\Open the Windows\{app,cli}`, adds

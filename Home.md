@@ -101,6 +101,6 @@ Every setting, with why you might want it, what to watch out for and what it cha
 
 ## Version note
 
-The current release is **v0.4.0**. This wiki describes it. If you still use v0.3.0, the same
+The current release is **v0.4.1**. This wiki describes it. If you still use v0.3.0, the same
 functions are there, but some pages and buttons have other names; see
 [If you use v0.3.0](Desktop-App#if-you-use-v030).

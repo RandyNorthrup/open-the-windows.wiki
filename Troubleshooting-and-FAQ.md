@@ -85,6 +85,11 @@ earlier work. Restart this PC, then try again.*
 | `Oobe` | Finish Windows setup first |
 | `SafeMode` | Start Windows normally |
 
+`PendingReboot` means that Windows Update, Windows servicing, or a file waiting to be replaced or
+deleted in the Windows folder needs a restart. Files that apps queue elsewhere, such as an old
+version of a browser, do not count (since v0.4.1). Office fonts and printer drivers are in the
+Windows folder, so they do.
+
 ### "Another apply or revert is running on this machine" (exit 4)
 
 Only one apply, revert or recovery runs at a time on a PC, from any front end, including the

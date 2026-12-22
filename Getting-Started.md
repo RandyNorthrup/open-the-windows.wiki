@@ -17,29 +17,31 @@ machine is supported, and whether the session is elevated.
 
 ## Download
 
-Releases are on the project's GitHub **Releases** page. The current release is **v0.4.0**, which
+Releases are on the project's GitHub **Releases** page. The current release is **v0.4.1**, which
 publishes these files:
 
 | File | What it is |
 | --- | --- |
-| `OpenTheWindows-0.4.0-win-x64.msi` | Per-machine installer, x64 |
-| `OpenTheWindows-0.4.0-win-arm64.msi` | Per-machine installer, ARM64 |
-| `OpenTheWindows-0.4.0-win-x64.zip` | Portable, self-contained, x64 |
-| `OpenTheWindows-0.4.0-win-arm64.zip` | Portable, self-contained, ARM64 |
-| `OpenTheWindows-0.4.0-win-x64-fdd.zip` | Smaller framework-dependent ZIP (needs the .NET 10 Desktop Runtime) |
+| `OpenTheWindows-0.4.1-win-x64.msi` | Per-machine installer, x64 |
+| `OpenTheWindows-0.4.1-win-arm64.msi` | Per-machine installer, ARM64 |
+| `OpenTheWindows-0.4.1-win-x64.zip` | Portable, self-contained, x64 |
+| `OpenTheWindows-0.4.1-win-arm64.zip` | Portable, self-contained, ARM64 |
+| `OpenTheWindows-0.4.1-win-x64-fdd.zip` | Smaller framework-dependent ZIP (needs the .NET 10 Desktop Runtime) |
 | `sbom.cdx.json` | CycloneDX software bill of materials |
 | `SHA256SUMS.txt` | SHA-256 sums of every file above |
+| `OpenTheWindows-0.4.1.intoto.jsonl` | Build provenance: proof of which commit and workflow built the files |
 
 ### Verify the download
 
 Every release carries SHA-256 sums and GitHub build-provenance attestations:
 
 ```powershell
-Get-FileHash .\OpenTheWindows-0.4.0-win-x64.zip -Algorithm SHA256
-gh attestation verify .\OpenTheWindows-0.4.0-win-x64.zip --repo randynorthrup/open-the-windows
+Get-FileHash .\OpenTheWindows-0.4.1-win-x64.zip -Algorithm SHA256
+gh attestation verify .\OpenTheWindows-0.4.1-win-x64.zip --repo randynorthrup/open-the-windows
 ```
 
-Compare the hash with the matching line in `SHA256SUMS.txt`.
+Compare the hash with the matching line in `SHA256SUMS.txt`. In Git Bash or on Linux,
+`sha256sum --check --ignore-missing SHA256SUMS.txt` does it for you.
 
 v0.2.0 and earlier are **not** Authenticode-signed, so the first run shows a SmartScreen prompt:
 choose **More info**, then **Run anyway**. From v0.3.0 on, the programs, their
@@ -53,7 +55,7 @@ a signature.
 Double-click the MSI, or install silently from an elevated prompt:
 
 ```powershell
-msiexec /i OpenTheWindows-0.4.0-win-x64.msi /qn
+msiexec /i OpenTheWindows-0.4.1-win-x64.msi /qn
 ```
 
 The MSI is per-machine and does the following:
@@ -150,7 +152,7 @@ otw revert last
 `otw doctor` prints a report like this (the user line shows your own account):
 
 ```text
-Open the Windows 0.4.0
+Open the Windows 0.4.1
 
 OS:        Windows 11 Pro 26H2 (build 26300.10248, x64)
 Edition:   Professional / Client
@@ -177,7 +179,7 @@ otw task remove
 Then uninstall from **Settings > Apps > Installed apps**, or silently:
 
 ```powershell
-msiexec /x OpenTheWindows-0.4.0-win-x64.msi /qn
+msiexec /x OpenTheWindows-0.4.1-win-x64.msi /qn
 ```
 
 The uninstall removes the Event Log source. It keeps `C:\ProgramData\OpenTheWindows` (journals and

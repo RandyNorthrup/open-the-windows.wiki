@@ -15,9 +15,10 @@ The desktop app and the command line use the same engine, and every run follows 
    entries conflict, the whole run is rejected before anything changes.
 2. **Nothing to do?** If no entry needs a change, the run ends here: no journal, no restore point.
 3. **Pre-flight.** The run is blocked if the session is not elevated (machine and all-users
-   runs), the OS is not supported, a reboot is pending from earlier servicing, Windows setup
-   (OOBE) is still running, or the PC is in Safe Mode. A running Windows servicing session
-   (TrustedInstaller) is only a warning.
+   runs), the OS is not supported, a restart is pending for Windows
+   ([what counts](Troubleshooting-and-FAQ#the-run-was-blocked-by-a-pre-flight-check-exit-2)),
+   Windows setup (OOBE) is still running, or the PC is in Safe Mode. A running Windows servicing
+   session (TrustedInstaller) is only a warning.
 4. **Run lock.** Only one apply, revert or recovery runs at a time on a PC, whether it comes from
    the desktop app, the command line or the SYSTEM task. A run waits up to 30 seconds for another
    to finish.
